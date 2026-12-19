@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Asset;
+namespace CPSIT\KernUx\Asset;
 
 final readonly class InstallResult
 {

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Form\Service;
+namespace CPSIT\KernUx\Form\Service;
 
-use BalatD\KernUx\Form\Validation\KernDateValidator;
+use CPSIT\KernUx\Form\Validation\KernDateValidator;
 use TYPO3\CMS\Extbase\Validation\Validator\NotEmptyValidator;
 use TYPO3\CMS\Form\Domain\Model\FormElements\FormElementInterface;
 use TYPO3\CMS\Form\Domain\Model\Renderable\RootRenderableInterface;

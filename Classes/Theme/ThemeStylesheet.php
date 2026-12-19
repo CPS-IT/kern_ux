@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Theme;
+namespace CPSIT\KernUx\Theme;
 
 /**
  * The result of building a theme: the stylesheet and everything that was left out of it.

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Middleware;
+namespace CPSIT\KernUx\Tests\Functional\Middleware;
 
-use BalatD\KernUx\Middleware\StyleguideMiddleware;
-use BalatD\KernUx\Styleguide\StyleguideRenderer;
+use CPSIT\KernUx\Middleware\StyleguideMiddleware;
+use CPSIT\KernUx\Styleguide\StyleguideRenderer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\ResponseInterface;
@@ -32,7 +32,7 @@ final class StyleguideMiddlewareTest extends FunctionalTestCase
 
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     private ApplicationContext $originalContext;

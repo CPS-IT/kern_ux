@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Styleguide;
+namespace CPSIT\KernUx\Tests\Functional\Styleguide;
 
-use BalatD\KernUx\Styleguide\ComponentCatalog;
+use CPSIT\KernUx\Styleguide\ComponentCatalog;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
@@ -40,7 +40,7 @@ final class ComponentCatalogTest extends FunctionalTestCase
 
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     private function catalog(): ComponentCatalog

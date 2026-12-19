@@ -28,11 +28,11 @@ prototypes:
     # DatePicker element too (#109152), so this is the forward-looking choice as well.
     validatorsDefinition:
       KernDate:
-        implementationClassName: BalatD\KernUx\Form\Validation\KernDateValidator
+        implementationClassName: CPSIT\KernUx\Form\Validation\KernDateValidator
 
     formElementsDefinition:
       KernDate:
-        implementationClassName: BalatD\KernUx\Form\FormElements\KernDate
+        implementationClassName: CPSIT\KernUx\Form\FormElements\KernDate
         renderingOptions:
           templateName: KernDate
         formEditor:

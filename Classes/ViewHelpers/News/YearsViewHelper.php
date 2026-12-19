@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\ViewHelpers\News;
+namespace CPSIT\KernUx\ViewHelpers\News;
 
 use GeorgRinger\News\Domain\Repository\NewsRepository;
 use GeorgRinger\News\Service\NewsDemandFactory;

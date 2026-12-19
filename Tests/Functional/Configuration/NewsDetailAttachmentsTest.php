@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Configuration;
+namespace CPSIT\KernUx\Tests\Functional\Configuration;
 
-use BalatD\KernUx\Demo\DemoAssetFactory;
+use CPSIT\KernUx\Demo\DemoAssetFactory;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\Attributes\Test;
@@ -25,7 +25,7 @@ final class NewsDetailAttachmentsTest extends FunctionalTestCase
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
         'georgringer/news',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     #[Test]

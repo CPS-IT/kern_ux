@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Components;
+namespace CPSIT\KernUx\Components;
 
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3Fluid\Fluid\Core\Component\AbstractComponentCollection;
@@ -15,7 +15,7 @@ use TYPO3Fluid\Fluid\View\TemplatePaths;
  * ext:form partials and page templates all render the same HTML. Call them via
  * the collection's own namespace:
  *
- *     <html xmlns:k="http://typo3.org/ns/BalatD/KernUx/Components/ComponentCollection"
+ *     <html xmlns:k="http://typo3.org/ns/CPSIT/KernUx/Components/ComponentCollection"
  *           data-namespace-typo3-fluid="true">
  *         <k:atom.button variant="primary">Weiter</k:atom.button>
  *     </html>

@@ -7,8 +7,8 @@
 publiccodeYmlVersion: '0.4'
 
 name: kern_ux
-url: 'https://github.com/balatD/kern_ux'
-landingURL: 'https://github.com/balatD/kern_ux'
+url: 'https://github.com/CPS-IT/kern_ux'
+landingURL: 'https://github.com/CPS-IT/kern_ux'
 softwareVersion: 1.0.0-beta.4
 releaseDate: '2026-11-12'
 developmentStatus: beta
@@ -71,7 +71,7 @@ description:
       - Ready-made accessibility feedback and contact form templates
       - Page templates and backend layouts
       - Accessibility tested with axe against WCAG 2.2 AA in CI
-    documentation: 'https://github.com/balatD/kern_ux/tree/main/Documentation'
+    documentation: 'https://github.com/CPS-IT/kern_ux/tree/main/Documentation'
   de:
     genericName: content-management-system
     shortDescription: KERN UX-Standard als Design-System für TYPO3
@@ -100,4 +100,4 @@ description:
       - Formularvorlagen für Barrieremeldung und Kontakt
       - Seiten-Templates und Backend-Layouts
       - Barrierefreiheit in der CI mit axe gegen WCAG 2.2 AA geprüft
-    documentation: 'https://github.com/balatD/kern_ux/tree/main/Documentation'
+    documentation: 'https://github.com/CPS-IT/kern_ux/tree/main/Documentation'

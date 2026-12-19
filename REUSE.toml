@@ -24,7 +24,7 @@ version = 1
 
 SPDX-PackageName = "kern_ux"
 SPDX-PackageSupplier = "Dragan Balatinac"
-SPDX-PackageDownloadLocation = "https://github.com/balatD/kern_ux"
+SPDX-PackageDownloadLocation = "https://github.com/CPS-IT/kern_ux"
 
 [[annotations]]
 path = "**"

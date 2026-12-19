@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Demo;
+namespace CPSIT\KernUx\Tests\Functional\Demo;
 
-use BalatD\KernUx\Demo\DemoAssetFactory;
+use CPSIT\KernUx\Demo\DemoAssetFactory;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Resource\ResourceFactory;
@@ -27,7 +27,7 @@ final class DemoAssetFactoryTest extends FunctionalTestCase
 
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     protected function setUp(): void

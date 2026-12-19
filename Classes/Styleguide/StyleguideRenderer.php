@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Styleguide;
+namespace CPSIT\KernUx\Styleguide;
 
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\View\ViewFactoryData;

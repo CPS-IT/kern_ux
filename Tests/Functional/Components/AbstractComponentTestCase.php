@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Components;
+namespace CPSIT\KernUx\Tests\Functional\Components;
 
-use BalatD\KernUx\Rendering\FluidSourceRenderer;
+use CPSIT\KernUx\Rendering\FluidSourceRenderer;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
@@ -27,7 +27,7 @@ abstract class AbstractComponentTestCase extends FunctionalTestCase
 
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     /**

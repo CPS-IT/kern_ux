@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Theme;
+namespace CPSIT\KernUx\Tests\Functional\Theme;
 
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Core\Environment;
@@ -21,7 +21,7 @@ final class ThemeStylesheetPageTest extends FunctionalTestCase
 {
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     #[Test]

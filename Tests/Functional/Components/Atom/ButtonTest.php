@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Components\Atom;
+namespace CPSIT\KernUx\Tests\Functional\Components\Atom;
 
-use BalatD\KernUx\Tests\Functional\Components\AbstractComponentTestCase;
+use CPSIT\KernUx\Tests\Functional\Components\AbstractComponentTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 final class ButtonTest extends AbstractComponentTestCase

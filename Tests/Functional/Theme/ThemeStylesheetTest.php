@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Theme;
+namespace CPSIT\KernUx\Tests\Functional\Theme;
 
-use BalatD\KernUx\Tests\Functional\Components\AbstractComponentTestCase;
-use BalatD\KernUx\Theme\ThemeStylesheetWriter;
+use CPSIT\KernUx\Tests\Functional\Components\AbstractComponentTestCase;
+use CPSIT\KernUx\Theme\ThemeStylesheetWriter;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Core\Environment;
 

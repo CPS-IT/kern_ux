@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\ContentBlocks;
+namespace CPSIT\KernUx\Tests\Functional\ContentBlocks;
 
-use BalatD\KernUx\Tests\Functional\Components\AbstractComponentTestCase;
+use CPSIT\KernUx\Tests\Functional\Components\AbstractComponentTestCase;
 
 /**
  * Base class for tests that render a Content Block's real frontend template.

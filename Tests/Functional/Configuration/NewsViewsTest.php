@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Configuration;
+namespace CPSIT\KernUx\Tests\Functional\Configuration;
 
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\Test;
@@ -24,7 +24,7 @@ final class NewsViewsTest extends FunctionalTestCase
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
         'georgringer/news',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     protected function setUp(): void

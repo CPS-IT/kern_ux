@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\ViewHelpers;
+namespace CPSIT\KernUx\Tests\Functional\ViewHelpers;
 
-use BalatD\KernUx\ViewHelpers\ContentHeadingsViewHelper;
+use CPSIT\KernUx\ViewHelpers\ContentHeadingsViewHelper;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -28,7 +28,7 @@ final class ContentHeadingsViewHelperTest extends FunctionalTestCase
 
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     protected function setUp(): void

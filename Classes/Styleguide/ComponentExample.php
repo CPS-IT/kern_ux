@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Styleguide;
+namespace CPSIT\KernUx\Styleguide;
 
 final readonly class ComponentExample
 {

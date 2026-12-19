@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\ViewHelpers;
+namespace CPSIT\KernUx\ViewHelpers;
 
-use BalatD\KernUx\Form\Service\RequiredFieldDetector;
+use CPSIT\KernUx\Form\Service\RequiredFieldDetector;
 use TYPO3\CMS\Form\Domain\Model\Renderable\RootRenderableInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 

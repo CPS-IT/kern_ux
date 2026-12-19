@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Command;
+namespace CPSIT\KernUx\Command;
 
-use BalatD\KernUx\Demo\DemoContentInstaller;
+use CPSIT\KernUx\Demo\DemoContentInstaller;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Command;
+namespace CPSIT\KernUx\Command;
 
-use BalatD\KernUx\Components\ComponentCollection;
-use BalatD\KernUx\Rendering\FluidSourceRenderer;
+use CPSIT\KernUx\Components\ComponentCollection;
+use CPSIT\KernUx\Rendering\FluidSourceRenderer;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;

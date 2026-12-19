@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Theme;
+namespace CPSIT\KernUx\Theme;
 
 /**
  * Turns the `kernUx.tokens.*` site settings into one stylesheet.
