@@ -64,7 +64,8 @@ Upgrade to KERN 2.9.0.
   in TypoScript or a form definition (`CacheTaggedMenuProcessor`,
   `implementationClassName`), every template that declares `k` or `kux` by namespace URL,
   and any middleware ordered against `cpsit/kern-ux/styleguide`. Templates that use the
-  globally registered `k:` and `kux:` prefixes keep working unchanged.
+  globally registered `k:` and `kux:` prefixes keep working unchanged. `cpsit/kern-ux`
+  conflicts with `balatd/kern-ux`, so Composer refuses to install both side by side.
 - **`kernt3.css` and `rte.css` no longer give KERN tokens a fallback value.** 152
   `var(--kern-*, <literal>)` pairs became plain `var(--kern-*)`. The literals were a
   second copy of each token's value and had drifted (the default text colour carried two

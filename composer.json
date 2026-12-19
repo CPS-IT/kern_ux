@@ -41,6 +41,9 @@
         "typo3/testing-framework": "^9.7",
         "webmozart/assert": "^1.11 || ^2"
     },
+    "conflict": {
+        "balatd/kern-ux": "*"
+    },
     "suggest": {
         "b13/container": "Required for the KERN column layouts (2:1, 1:2, 1:1, three and four columns).",
         "ext-gd": "Required by kern-ux:demo:install, which draws the demo images rather than shipping licensed binaries.",
