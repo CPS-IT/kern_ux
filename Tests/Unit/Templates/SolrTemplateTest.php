@@ -142,6 +142,27 @@ final class SolrTemplateTest extends UnitTestCase
     }
 
     #[Test]
+    public function marksTheSearchFieldForSuggestionsWhenEXTSolrOffersThem(): void
+    {
+        foreach (['Results.html', 'Form.html'] as $template) {
+            self::assertStringContainsString(
+                'suggest: typoScriptConfiguration.suggest}',
+                (string)file_get_contents(self::EXT_ROOT . '/Resources/Private/Templates/Solr/Search/' . $template),
+                "{$template} does not tell the form partial whether suggestions are on.",
+            );
+        }
+        self::assertStringContainsString(
+            '<f:if condition="{suggest}"> data-kernt3-suggest=""',
+            (string)file_get_contents(self::EXT_ROOT . '/Resources/Private/Partials/Solr/Search/Form.html'),
+        );
+        self::assertMatchesRegularExpression(
+            '/^plugin\.tx_solr\.suggest = \{\$kernUx\.search\.suggest\}$/m',
+            self::siteSetSetup(),
+            'The endpoint and the marked fields follow one setting; apart, a field asks an endpoint that is not there.',
+        );
+    }
+
+    #[Test]
     public function linksNewsHitsToTheDetailPageOfNewsOwnSetting(): void
     {
         $setup = (string)file_get_contents(self::EXT_ROOT . '/Configuration/Sets/SearchSolrNews/setup.typoscript');

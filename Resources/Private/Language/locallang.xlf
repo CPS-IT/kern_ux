@@ -303,6 +303,12 @@
             <trans-unit id="solr.sorting.title">
                 <source>Title A–Z</source>
             </trans-unit>
+            <trans-unit id="suggest.label">
+                <source>Search suggestions</source>
+            </trans-unit>
+            <trans-unit id="suggest.count">
+                <source>%d suggestions, choose with the arrow keys.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

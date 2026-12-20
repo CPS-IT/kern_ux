@@ -127,6 +127,22 @@ final class HeaderTest extends AbstractComponentTestCase
     }
 
     #[Test]
+    public function marksTheSearchFieldForSuggestionsOnlyWhenAsked(): void
+    {
+        $plain = $this->renderSource('<k:organism.header siteTitle="Musterstadt" searchUrl="/suche" />');
+        $suggesting = $this->renderSource('<k:organism.header siteTitle="Musterstadt" searchUrl="/suche" suggest="{true}" />');
+
+        // The default is the field as it was: suggest.js only acts on the marked field.
+        self::assertStringContainsString('<input class="kern-form-input__input" id="kernt3-search-input" name="q" type="search" />', $plain);
+        self::assertStringContainsString(
+            '<input class="kern-form-input__input" id="kernt3-search-input" name="q" type="search" data-kernt3-suggest=""'
+            . ' data-kernt3-suggest-label="Search suggestions" data-kernt3-suggest-count="%d suggestions, choose with the arrow keys." />',
+            $suggesting,
+        );
+        self::assertNoStrayWhitespace($suggesting);
+    }
+
+    #[Test]
     public function fallsBackToTheSiteTitleWhenNoLogoIsConfigured(): void
     {
         // The Bildwortmarke may not be shipped, so a logo-less header must still work.

@@ -403,6 +403,14 @@
                 <source>Title A–Z</source>
                 <target>Titel A–Z</target>
             </trans-unit>
+            <trans-unit id="suggest.label">
+                <source>Search suggestions</source>
+                <target>Suchvorschläge</target>
+            </trans-unit>
+            <trans-unit id="suggest.count">
+                <source>%d suggestions, choose with the arrow keys.</source>
+                <target>%d Vorschläge, mit den Pfeiltasten auswählen.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

@@ -79,6 +79,33 @@ plugin.tx_solr.search {
     }
 }
 
+# EXT:solr's suggest endpoint, as in its Suggest example but without the example's
+# jQuery and autocomplete scripts: suggest.js does the client side. The JSON is the same
+# on EXT:solr 13 and 14.
+plugin.tx_solr.suggest = {$kernUx.search.suggest}
+
+tx_solr_suggest = PAGE
+tx_solr_suggest {
+    typeNum = 7384
+    config {
+        disableAllHeaderCode = 1
+        xhtml_cleaning = 0
+        admPanel = 0
+        additionalHeaders.10.header = Content-type: application/json
+        debug = 0
+    }
+
+    10 = USER
+    10 {
+        userFunc = TYPO3\CMS\Extbase\Core\Bootstrap->run
+        extensionName = Solr
+        pluginName = pi_suggest
+        vendorName = ApacheSolrForTypo3
+        controller = Suggest
+        action = suggest
+    }
+}
+
 plugin.tx_solr.index.queue.pages.fields {
     category_stringM = SOLR_RELATION
     category_stringM {

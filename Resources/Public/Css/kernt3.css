@@ -989,6 +989,44 @@ body {
     border-block-end: var(--kern-metric-border-width-light) solid var(--kern-color-layout-border);
 }
 
+/* The suggestion list of suggest.js, under the field it belongs to. KERN has no
+ * autocomplete; the highlighted option uses its hover tint, as links do. */
+.kernt3-suggest-anchor {
+    position: relative;
+}
+
+.kernt3-suggest {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    z-index: 40;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: var(--kern-metric-border-width-light) solid var(--kern-color-layout-border);
+    background: var(--kern-color-layout-background-default);
+    box-shadow: var(--kern-shadow-elevation-low);
+}
+
+.kernt3-suggest__option {
+    padding: var(--kern-metric-space-x-small) var(--kern-metric-space-small);
+    color: var(--kern-color-layout-text-default);
+    cursor: pointer;
+}
+
+.kernt3-suggest__option:hover,
+.kernt3-suggest__option[aria-selected="true"] {
+    background: var(--kern-color-action-state-indicator-tint-hover-opacity);
+}
+
+@media (forced-colors: active) {
+    .kernt3-suggest__option[aria-selected="true"] {
+        forced-color-adjust: none;
+        color: HighlightText;
+        background: Highlight;
+    }
+}
+
 /* News card captions need room before the card copy. The regular list has
  * edge-to-edge media; selected cards already inset the media itself. */
 :is(.kernt3-news-list, .kernt3-news-selected, .kernt3-news-detail__related) .kern-card__media .kernt3-figure__caption {

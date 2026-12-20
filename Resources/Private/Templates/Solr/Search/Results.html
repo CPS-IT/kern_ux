@@ -7,7 +7,7 @@
     facets it would put the facet headings, and after them every hit, under the wrong h2.
 </f:comment>
 <div class="kernt3-search">
-    <f:render partial="Search/Form" section="Form" arguments="{search: search, additionalFilters: additionalFilters, pluginNamespace: pluginNamespace, resultSet: resultSet, contentObjectData: contentObjectData}" />
+    <f:render partial="Search/Form" section="Form" arguments="{search: search, additionalFilters: additionalFilters, pluginNamespace: pluginNamespace, resultSet: resultSet, contentObjectData: contentObjectData, suggest: typoScriptConfiguration.suggest}" />
     <f:if condition="{resultSet.hasSearched}">
         <f:render partial="Result/FacetsActive" section="FacetsActive" arguments="{resultSet: resultSet}" />
         <f:if condition="{resultSet.allResultCount} && {resultSet.facets.available -> f:count()}">

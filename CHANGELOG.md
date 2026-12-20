@@ -28,6 +28,13 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
   `plugin.tx_news.settings.detailPid` that EXT:solr's example expects and news's site set
   no longer defines. Hits carry the type "Meldung", sort by the article's date, and feed
   the topic and year facets with its categories and year.
+- **Search suggestions while typing.** `suggest.js` offers terms from the index below the
+  header search and the search page field once two characters are typed, as an ARIA 1.2
+  combobox: arrow keys, Enter, Escape, and a status message with the number of terms. It
+  asks EXT:solr's suggest endpoint (page type 7384, now configured by the set) without
+  loading EXT:solr's own jQuery or autoComplete scripts. New setting
+  `kernUx.search.suggest` (on by default with the set) and header argument `suggest`;
+  without JavaScript the fields stay plain search fields.
 
 ### Fixed
 - **The news list stays out of the search index again.** news's own list template closes

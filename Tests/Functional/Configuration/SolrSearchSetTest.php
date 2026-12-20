@@ -84,6 +84,7 @@ final class SolrSearchSetTest extends FunctionalTestCase
                 flag: de
                 solr_core_read: core_de
             YAML);
+        GeneralUtility::writeFile($site . '/settings.yaml', "kernUx.site.searchUrl: /suche\n");
 
         $response = $this->executeFrontendSubRequest(
             (new InternalRequest('http://localhost/'))->withQueryParameter('tx_solr[q]', 'Bauantrag'),
@@ -93,5 +94,10 @@ final class SolrSearchSetTest extends FunctionalTestCase
         self::assertStringContainsString('<div class="kern-alert kern-alert--warning">', $html, mb_substr(strip_tags($html), 0, 1000));
         self::assertStringContainsString('Die Suche ist nicht verfügbar', $html);
         self::assertStringNotContainsString('class="tx_solr container"', $html, 'EXT:solr\'s own Bootstrap layout rendered.');
+
+        // kernUx.search.suggest defaults to on with the set: the header field is marked
+        // and the script that acts on it is loaded.
+        self::assertStringContainsString('id="kernt3-search-input" name="q" type="search" data-kernt3-suggest=""', $html);
+        self::assertStringContainsString('JavaScript/suggest.js', $html);
     }
 }

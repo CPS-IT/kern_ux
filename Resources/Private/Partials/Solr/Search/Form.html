@@ -10,7 +10,7 @@
         <div class="kern-form-input">
             <label class="kern-label" for="{inputId}">{f:translate(key: 'solr.label', extensionName: 'kern_ux')}</label>
             <div class="kern-input-group">
-                <input class="kern-form-input__input" id="{inputId}" name="{pluginNamespace}[q]" type="search" value="{q}" />
+                <input class="kern-form-input__input" id="{inputId}" name="{pluginNamespace}[q]" type="search" value="{q}"<f:if condition="{suggest}"> data-kernt3-suggest="" data-kernt3-suggest-label="{f:translate(key: 'suggest.label', extensionName: 'kern_ux')}" data-kernt3-suggest-count="{f:translate(key: 'suggest.count', extensionName: 'kern_ux')}"</f:if> />
                 <button class="kern-btn kern-btn--primary" type="submit">
                     <k:atom.icon name="search" />
                     <span class="kern-label">{f:translate(key: 'solr.submit', extensionName: 'kern_ux')}</span>

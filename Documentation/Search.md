@@ -79,6 +79,19 @@ initialisieren.
 Die Listenansicht der News schließt sich selbst von der Indexierung aus, wie die
 Original-Templates von news: ihre Teaser stehen als eigene Treffer im Index.
 
+## Suchvorschläge
+
+Ab zwei Zeichen schlägt `suggest.js` Suchbegriffe aus dem Index vor – im Suchfeld des
+Headers und auf der Ergebnisseite. Das Skript folgt dem Combobox-Muster von ARIA 1.2:
+Pfeiltasten wählen einen Begriff, Enter sucht danach, Escape schließt die Liste; eine
+Statusmeldung sagt Screenreadern, wie viele Begriffe es gibt. Die Begriffe kommen vom
+Endpunkt von EXT:solr (Seitentyp 7384) auf der Seite, an die das Formular schickt – in
+EXT:solr 13 und 14 dieselbe Antwort, ohne das jQuery- bzw. autoComplete-Skript von
+EXT:solr. Ohne JavaScript bleibt es ein normales Suchfeld.
+
+Abschalten mit `kernUx.search.suggest: false` in den Site-Settings; das nimmt Skript,
+Markierung und Endpunkt zugleich weg.
+
 ## Was das Set einstellt
 
 | Einstellung | Wert | Warum |

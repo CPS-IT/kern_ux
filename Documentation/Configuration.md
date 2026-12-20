@@ -16,6 +16,13 @@ Zeile TypoScript nötig.
 | `kernUx.site.appleTouchIcon` | 180×180-PNG für den iOS-Homescreen | leer |
 | `kernUx.site.webmanifest` | Pfad zu einer `site.webmanifest`. Nur nötig, wenn die Seite installierbar sein soll | leer |
 
+## Suche
+
+Nur mit dem Site Set `kern-ux/search-solr`, siehe [Suche mit Solr](Search.md).
+
+| Setting | Bedeutung | Default |
+|---|---|---|
+| `kernUx.search.suggest` | Suchvorschläge unter dem Suchfeld im Header und auf der Ergebnisseite, ab zwei Zeichen. Schaltet auch den Endpunkt von EXT:solr (`plugin.tx_solr.suggest`) | an |
 ## Thema
 
 | Setting | Bedeutung | Default |
