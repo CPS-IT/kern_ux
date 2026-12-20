@@ -43,6 +43,11 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
   2026 2025 Seite 1 2 Weiter"). The selected-news list kept them all along.
 
 ### Changed
+- **The header search opens behind a search button on every width.** From the
+  navigation breakpoint up it was a band across the whole header that pushed the main
+  navigation down on every page. The button now sits after the service links and opens a
+  field-width search under them, and opening it moves the focus into the field, on phones
+  too. Escape in an open suggestion list closes only the list, a second Escape the search.
 - **Pages mark their main content for search indexers.** `<!--TYPO3SEARCH_begin-->` and
   `<!--TYPO3SEARCH_end-->` enclose the content of `<main>`, so EXT:solr and
   indexed_search index it without the header, navigation, breadcrumb and footer that

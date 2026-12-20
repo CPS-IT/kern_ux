@@ -303,7 +303,7 @@ components:
   organism.header:
     - label: Kopfbereich mit Navigation
       source: "<k:organism.header siteTitle=\"Stadt Musterstadt\" searchUrl=\"#\" mainNavigation=\"{0: {title: 'Leistungen', link: '#', current: 1}, 1: {title: 'Aktuelles', link: '#'}}\" helpNavigation=\"{0: {title: 'Leichte Sprache', link: '#'}}\" />"
-      note: 'Folgt dem Grid-Header-Pattern von KERN. Die Umschalter sind erst unterhalb der lg-Breite sichtbar.'
+      note: 'Folgt dem Grid-Header-Pattern von KERN. Der Menü-Umschalter ist erst unterhalb der lg-Breite sichtbar; die Suche klappt auf jeder Breite hinter ihrem Lupen-Button auf.'
     - label: Mit Kopfzeile der Dachmarke
       source: '<k:organism.header siteTitle="Stadt Musterstadt" kopfzeile="{true}" />'
       note: 'Die Kopfzeile rendert *innerhalb* des header-Elements. Allein stünde ihr Text außerhalb jeder Landmark (axe-Regel region); ein eigenes header oder role="banner" ergäbe stattdessen eine zweite Banner-Landmark. Nur für Angebote von Bund, Ländern und Kommunen.'

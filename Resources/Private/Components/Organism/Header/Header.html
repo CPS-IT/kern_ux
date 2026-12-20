@@ -76,9 +76,11 @@
             </a>
 
             <f:comment>
-                The toggles only exist below the navigation breakpoint. They are in the
-                markup unconditionally and hidden in CSS rather than the other way round:
-                a control that appears only after JavaScript has run is a control a
+                The menu toggle only exists below the navigation breakpoint; the search
+                toggle exists on every width, because a search band across the desktop
+                header pushed the navigation down on every page. Both are in the markup
+                unconditionally and hidden in CSS rather than the other way round: a
+                control that appears only after JavaScript has run is a control a
                 keyboard user can reach before it works.
             </f:comment>
             <div class="kernt3-header__toggles">
@@ -88,7 +90,7 @@
                         <span class="kern-label kern-sr-only"><f:translate key="header.showSearch" extensionName="KernUx" /></span>
                     </button>
                 </f:if>
-                <button type="button" class="kern-btn kern-btn--tertiary" id="kernt3-nav-trigger" data-kernt3-toggle aria-expanded="false" aria-controls="kernt3-main-navigation kernt3-help-navigation">
+                <button type="button" class="kern-btn kern-btn--tertiary kern-hidden-lg" id="kernt3-nav-trigger" data-kernt3-toggle aria-expanded="false" aria-controls="kernt3-main-navigation kernt3-help-navigation">
                     <k:atom.icon name="dehaze" />
                     <span class="kern-label kern-sr-only"><f:translate key="header.showMenu" extensionName="KernUx" /></span>
                 </button>
@@ -96,7 +98,7 @@
         </div>
 
         <f:if condition="{searchUrl}">
-            <div class="kernt3-header__search kern-hidden kern-block-lg" id="kernt3-search">
+            <div class="kernt3-header__search kern-hidden" id="kernt3-search">
                 <form role="search" action="{searchUrl}" method="get" class="kern-flex kern-gap-xs">
                     <label for="kernt3-search-input" class="kern-sr-only"><f:translate key="header.searchTerm" extensionName="KernUx" /></label>
                     <div class="kern-input-group">

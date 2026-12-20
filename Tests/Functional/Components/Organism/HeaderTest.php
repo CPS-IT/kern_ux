@@ -113,6 +113,20 @@ final class HeaderTest extends AbstractComponentTestCase
     }
 
     #[Test]
+    public function collapsesTheSearchBehindItsToggleOnEveryWidth(): void
+    {
+        // A search band across the whole desktop header pushed the navigation down on
+        // every page. kern-block-lg on the search would bring that band back from the lg
+        // breakpoint up, and kern-hidden-lg is what keeps only the menu toggle off desktop.
+        $rendered = $this->renderSource('<k:organism.header siteTitle="Musterstadt" searchUrl="/suche" />');
+
+        self::assertStringContainsString('<div class="kernt3-header__search kern-hidden" id="kernt3-search">', $rendered);
+        self::assertStringContainsString('<button type="button" class="kern-btn kern-btn--tertiary" id="kernt3-search-trigger"', $rendered);
+        self::assertStringContainsString('<button type="button" class="kern-btn kern-btn--tertiary kern-hidden-lg" id="kernt3-nav-trigger"', $rendered);
+        self::assertNoStrayWhitespace($rendered);
+    }
+
+    #[Test]
     public function searchFormIsLabelledWithoutAnInvalidAutocompleteToken(): void
     {
         $rendered = $this->renderSource(

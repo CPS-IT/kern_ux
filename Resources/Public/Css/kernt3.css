@@ -442,32 +442,52 @@ body {
 }
 
 @media (min-width: 62rem) {
-    /* Two bands out of four rows of markup. The panel is display:contents so its two
-     * navigations become areas of this grid directly - which is the whole reason the
-     * service links can be last in the document and still sit top right. */
+    /* Two bands out of four rows of markup. The panel and the bar are display:contents
+     * so their children become areas of this grid directly - which is the whole reason
+     * the service links can be last in the document and still sit top right, and the
+     * search toggle after them. */
     .kernt3-header__inner {
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-columns: auto minmax(0, 1fr) auto;
         grid-template-areas:
-            "brand   service"
-            "search  search"
-            "main    main";
+            "brand   service toggles"
+            "search  search  search"
+            "main    main    main";
         align-items: center;
-        /* Without a row gap the three bands touch: the service links ended up directly
-         * above the main navigation with nothing between them. */
-        row-gap: var(--kern-metric-space-default);
     }
 
-    .kernt3-header__panel {
+    /* Without spacing the bands touch: the service links ended up directly above the
+     * main navigation. Margins rather than a row gap, because the search band is
+     * collapsed until opened and a row gap is paid around its empty row all the same. */
+    .kernt3-header__search,
+    .kernt3-header__main {
+        margin-top: var(--kern-metric-space-default);
+    }
+
+    .kernt3-header__panel,
+    .kernt3-header__bar {
         display: contents;
     }
 
-    .kernt3-header__bar {
+    .kernt3-header__brand {
         grid-area: brand;
     }
 
+    .kernt3-header__toggles {
+        grid-area: toggles;
+    }
+
+    /* The menu toggle is kern-hidden-lg here, so the cell is empty without a search
+     * and must not push the service links off the right edge. */
+    .kernt3-header__toggles:has([aria-controls="kernt3-search"]) {
+        margin-left: var(--kern-metric-space-large);
+    }
+
+    /* Opens under its toggle at the width of a field, not as a band across the header. */
     .kernt3-header__search {
         grid-area: search;
+        justify-self: end;
+        width: min(100%, 32rem);
     }
 
     .kernt3-header__main {
@@ -482,10 +502,6 @@ body {
     .kernt3-service {
         flex-direction: row;
         gap: var(--kern-metric-space-2x-large);
-    }
-
-    .kernt3-header__toggles {
-        display: none;
     }
 
     .kernt3-nav {
