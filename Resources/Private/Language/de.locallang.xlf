@@ -355,6 +355,54 @@
                 <source>Please try again later.</source>
                 <target>Bitte versuchen Sie es später noch einmal.</target>
             </trans-unit>
+            <trans-unit id="solr.facets.label">
+                <source>Refine search</source>
+                <target>Suche eingrenzen</target>
+            </trans-unit>
+            <trans-unit id="solr.facet.type">
+                <source>Type</source>
+                <target>Typ</target>
+            </trans-unit>
+            <trans-unit id="solr.facet.category">
+                <source>Topic</source>
+                <target>Thema</target>
+            </trans-unit>
+            <trans-unit id="solr.facet.year">
+                <source>Year</source>
+                <target>Jahr</target>
+            </trans-unit>
+            <trans-unit id="solr.filters.label">
+                <source>Active filters</source>
+                <target>Aktive Filter</target>
+            </trans-unit>
+            <trans-unit id="solr.filters.remove">
+                <source>remove</source>
+                <target>entfernen</target>
+            </trans-unit>
+            <trans-unit id="solr.filters.removeAll">
+                <source>Remove all filters</source>
+                <target>Alle Filter entfernen</target>
+            </trans-unit>
+            <trans-unit id="solr.sorting.label">
+                <source>Sort by</source>
+                <target>Sortieren nach</target>
+            </trans-unit>
+            <trans-unit id="solr.sorting.relevance">
+                <source>Relevance</source>
+                <target>Relevanz</target>
+            </trans-unit>
+            <trans-unit id="solr.sorting.newest">
+                <source>Newest first</source>
+                <target>Neueste zuerst</target>
+            </trans-unit>
+            <trans-unit id="solr.sorting.oldest">
+                <source>Oldest first</source>
+                <target>Älteste zuerst</target>
+            </trans-unit>
+            <trans-unit id="solr.sorting.title">
+                <source>Title A–Z</source>
+                <target>Titel A–Z</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

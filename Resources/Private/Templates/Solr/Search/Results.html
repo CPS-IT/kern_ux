@@ -1,11 +1,36 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
       xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
       data-namespace-typo3-fluid="true">
+<f:comment>
+    The facets come first in the source and stand left of the results, so reading order
+    and visual order agree. The summary heading sits in the results column: before the
+    facets it would put the facet headings, and after them every hit, under the wrong h2.
+</f:comment>
 <div class="kernt3-search">
     <f:render partial="Search/Form" section="Form" arguments="{search: search, additionalFilters: additionalFilters, pluginNamespace: pluginNamespace, resultSet: resultSet, contentObjectData: contentObjectData}" />
     <f:if condition="{resultSet.hasSearched}">
+        <f:render partial="Result/FacetsActive" section="FacetsActive" arguments="{resultSet: resultSet}" />
+        <f:if condition="{resultSet.allResultCount} && {resultSet.facets.available -> f:count()}">
+            <f:then>
+                <k:organism.containerGrid layout="2col-33-66"
+                ><f:fragment name="col1"><f:render partial="Result/Facets" section="Facets" arguments="{resultSet: resultSet}" /></f:fragment
+                ><f:fragment name="col2"><f:render section="Results" arguments="{_all}" /></f:fragment
+                ></k:organism.containerGrid>
+            </f:then>
+            <f:else>
+                <f:render section="Results" arguments="{_all}" />
+            </f:else>
+        </f:if>
+    </f:if>
+</div>
+
+<f:section name="Results">
+    <div class="kern-flex kern-flex-col kern-gap-lg">
         <f:render partial="Result/Summary" section="Summary" arguments="{resultSet: resultSet}" />
         <f:if condition="{resultSet.allResultCount}">
+            <f:if condition="{resultSet.usedSearchRequest.contextTypoScriptConfiguration.searchSorting}">
+                <f:render partial="Result/Sorting" section="Sorting" arguments="{resultSet: resultSet}" />
+            </f:if>
             <ol class="kernt3-search__results" role="list">
                 <f:for each="{resultSet.searchResults}" as="document">
                     <f:render partial="Result/Document" section="Document" arguments="{resultSet: resultSet, document: document}" />
@@ -13,6 +38,6 @@
             </ol>
             <f:render partial="Result/Pagination" section="Pagination" arguments="{resultSet: resultSet, pagination: pagination, currentPage: currentPage}" />
         </f:if>
-    </f:if>
-</div>
+    </div>
+</f:section>
 </html>

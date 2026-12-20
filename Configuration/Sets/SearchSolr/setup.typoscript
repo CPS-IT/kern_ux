@@ -22,4 +22,73 @@ plugin.tx_solr.search {
     }
 
     spellchecking = 1
+
+    # Type, topic and year, the facets GSB 11 offers. The labels are kern_ux strings, so a
+    # site translates or renames them in its own language file.
+    faceting = 1
+    faceting.facets >
+    faceting.facets {
+        type {
+            field = type
+            label = TEXT
+            label.data = LLL:EXT:kern_ux/Resources/Private/Language/locallang.xlf:solr.facet.type
+        }
+
+        category {
+            field = category_stringM
+            label = TEXT
+            label.data = LLL:EXT:kern_ux/Resources/Private/Language/locallang.xlf:solr.facet.category
+        }
+
+        year {
+            field = year_intS
+            sortBy = index
+            sortDirection = desc
+            label = TEXT
+            label.data = LLL:EXT:kern_ux/Resources/Private/Language/locallang.xlf:solr.facet.year
+        }
+    }
+
+    # One option per order rather than one per field: a visitor picks "newest first", not
+    # a field and then a direction.
+    sorting = 1
+    sorting.options >
+    sorting.options {
+        relevance {
+            field = relevance
+            label.data = LLL:EXT:kern_ux/Resources/Private/Language/locallang.xlf:solr.sorting.relevance
+        }
+
+        newest {
+            field = created
+            defaultOrder = desc
+            label.data = LLL:EXT:kern_ux/Resources/Private/Language/locallang.xlf:solr.sorting.newest
+        }
+
+        oldest {
+            field = created
+            defaultOrder = asc
+            label.data = LLL:EXT:kern_ux/Resources/Private/Language/locallang.xlf:solr.sorting.oldest
+        }
+
+        title {
+            field = sortTitle
+            defaultOrder = asc
+            label.data = LLL:EXT:kern_ux/Resources/Private/Language/locallang.xlf:solr.sorting.title
+        }
+    }
+}
+
+plugin.tx_solr.index.queue.pages.fields {
+    category_stringM = SOLR_RELATION
+    category_stringM {
+        localField = categories
+        multiValue = 1
+    }
+
+    year_intS = TEXT
+    year_intS {
+        field = crdate
+        date = Y
+    }
 }

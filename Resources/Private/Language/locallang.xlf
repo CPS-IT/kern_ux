@@ -267,6 +267,42 @@
             <trans-unit id="solr.unavailable.text">
                 <source>Please try again later.</source>
             </trans-unit>
+            <trans-unit id="solr.facets.label">
+                <source>Refine search</source>
+            </trans-unit>
+            <trans-unit id="solr.facet.type">
+                <source>Type</source>
+            </trans-unit>
+            <trans-unit id="solr.facet.category">
+                <source>Topic</source>
+            </trans-unit>
+            <trans-unit id="solr.facet.year">
+                <source>Year</source>
+            </trans-unit>
+            <trans-unit id="solr.filters.label">
+                <source>Active filters</source>
+            </trans-unit>
+            <trans-unit id="solr.filters.remove">
+                <source>remove</source>
+            </trans-unit>
+            <trans-unit id="solr.filters.removeAll">
+                <source>Remove all filters</source>
+            </trans-unit>
+            <trans-unit id="solr.sorting.label">
+                <source>Sort by</source>
+            </trans-unit>
+            <trans-unit id="solr.sorting.relevance">
+                <source>Relevance</source>
+            </trans-unit>
+            <trans-unit id="solr.sorting.newest">
+                <source>Newest first</source>
+            </trans-unit>
+            <trans-unit id="solr.sorting.oldest">
+                <source>Oldest first</source>
+            </trans-unit>
+            <trans-unit id="solr.sorting.title">
+                <source>Title A–Z</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

@@ -34,6 +34,10 @@ final class SolrTemplateTest extends UnitTestCase
             'summary partial' => ['Resources/Private/Partials/Solr/Result/Summary.html'],
             'document partial' => ['Resources/Private/Partials/Solr/Result/Document.html'],
             'pagination partial' => ['Resources/Private/Partials/Solr/Result/Pagination.html'],
+            'facets partial' => ['Resources/Private/Partials/Solr/Result/Facets.html'],
+            'active facets partial' => ['Resources/Private/Partials/Solr/Result/FacetsActive.html'],
+            'sorting partial' => ['Resources/Private/Partials/Solr/Result/Sorting.html'],
+            'options facet partial' => ['Resources/Private/Partials/Solr/Facets/Options.html'],
         ];
     }
 
@@ -83,6 +87,9 @@ final class SolrTemplateTest extends UnitTestCase
             'search form' => ['Search/Form.html', 'Form'],
             'result document' => ['Result/Document.html', 'Document'],
             'pagination' => ['Result/Pagination.html', 'Pagination'],
+            'facets' => ['Result/Facets.html', 'Facets'],
+            'active facets' => ['Result/FacetsActive.html', 'FacetsActive'],
+            'sorting' => ['Result/Sorting.html', 'Sorting'],
         ];
     }
 

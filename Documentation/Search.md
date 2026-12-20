@@ -57,7 +57,20 @@ TYPO3-EXT-SA-2026-060. Ohne EXT:solr und ohne das Site Set ändert sich nichts.
 | `plugin.tx_solr.search.results.resultsHighlighting` | an, `<mark>` | Fundstellen im Ausschnitt hervorheben. |
 | `plugin.tx_solr.search.spellchecking` | an | Rechtschreibvorschlag, angezeigt nur ohne Treffer. |
 | `plugin.tx_solr.search.results.maxPaginatorLinks` | `7` | Höchstens sieben Seitenzahlen, dazwischen „…“. |
+| `plugin.tx_solr.search.faceting.facets` | `type`, `category`, `year` | Typ, Thema, Jahr wie in GSB 11. Ersetzt die Standardfacette von EXT:solr. |
+| `plugin.tx_solr.search.sorting.options` | `relevance`, `newest`, `oldest`, `title` | Eine Option je Reihenfolge, kein Umschalter für die Richtung. |
+| `plugin.tx_solr.index.queue.pages.fields` | `category_stringM`, `year_intS` | Kategorien der Seite und ihr Erstellungsjahr, für die Facetten. |
 | View-Pfade | Index 20 | Vor den Bootstrap-Templates von EXT:solr (Index 0 und 10). |
+
+Facetten und Sortierung sind Links, wie der Filter der News-Liste: ohne JavaScript, die
+gewählte Option ist markiert statt verlinkt und wird über „Aktive Filter“ über den
+Treffern wieder entfernt. Eine Facette ohne Werte erscheint nicht – die Themenfacette also
+erst, wenn Seiten oder Meldungen Kategorien haben. Die Beschriftungen von Facetten und
+Sortierung sind kern_ux-Texte (`solr.facet.*`, `solr.sorting.*`) und lassen sich über
+eine eigene Sprachdatei ändern.
+
+Nach einer Änderung an den indexierten Feldern muss die Index-Queue neu initialisiert
+werden; erst neu indexierte Seiten tragen die Felder.
 
 Die Seitentemplates markieren den Inhalt von `<main>` mit `TYPO3SEARCH_begin`/`_end`, damit
 Header, Navigation und Footer nicht in den Index geraten. Wer das Layout `Default`
@@ -77,6 +90,10 @@ Templates von EXT:solr, die das Set nicht überschreibt, sie finden.
 | `Partials/Solr/Result/Summary.html` | Trefferzahl als Überschrift, Korrektur, Vorschlag, Hinweis ohne Treffer |
 | `Partials/Solr/Result/Document.html` | ein Treffer: Typ, Titel, Ausschnitt |
 | `Partials/Solr/Result/Pagination.html` | Paginierung (`kernt3-pagination`) |
+| `Partials/Solr/Result/Facets.html` | Navigation „Suche eingrenzen“ mit allen Facetten |
+| `Partials/Solr/Facets/Options.html` | eine Facette mit ihren Optionen |
+| `Partials/Solr/Result/FacetsActive.html` | aktive Filter, je mit Entfernen-Link |
+| `Partials/Solr/Result/Sorting.html` | Sortierung |
 
 Der Typ eines Treffers kommt aus dem Solr-Feld `type`, also dem Tabellennamen, und wird
 über `solr.type.<tabelle>` übersetzt. Für Tabellen ohne Übersetzung zeigt der Treffer
