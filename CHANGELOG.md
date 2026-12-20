@@ -9,6 +9,13 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
 
 ## [Unreleased]
 
+### Changed
+- **Pages mark their main content for search indexers.** `<!--TYPO3SEARCH_begin-->` and
+  `<!--TYPO3SEARCH_end-->` enclose the content of `<main>`, so EXT:solr and
+  indexed_search index it without the header, navigation, breadcrumb and footer that
+  every page repeats. A project that overrides the `Default` page layout should add the
+  markers there too.
+
 ## [1.0.0-beta.5] - 2026-12-20
 
 The package is now `cpsit/kern-ux` and the PHP namespace `CPSIT\KernUx\`; the first entry
