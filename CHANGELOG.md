@@ -9,7 +9,10 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
 
 ## [Unreleased]
 
-Upgrade to KERN 2.9.0.
+## [1.0.0-beta.5] - 2026-12-20
+
+The package is now `cpsit/kern-ux` and the PHP namespace `CPSIT\KernUx\`; the first entry
+under *Changed* lists what a project has to change. Upgrade to KERN 2.9.0.
 
 ### Added
 - **Theming from the site settings.** `kernUx.tokens.shared`, `.light` and `.dark` take
@@ -283,7 +286,8 @@ see.
 First public pre-release: the component layer, the content blocks, the `ext:form` theme
 and the page templates, built against KERN UX 2.7.2.
 
-[Unreleased]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.4...HEAD
+[Unreleased]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.5...HEAD
+[1.0.0-beta.5]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.4...1.0.0-beta.5
 [1.0.0-beta.4]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.3...1.0.0-beta.4
 [1.0.0-beta.3]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.2...1.0.0-beta.3
 [1.0.0-beta.2]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.1...1.0.0-beta.2
