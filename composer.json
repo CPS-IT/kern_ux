@@ -30,6 +30,7 @@
         "friendsoftypo3/content-blocks": "^1.6 || ^2.4"
     },
     "require-dev": {
+        "apache-solr-for-typo3/solr": "^13.1.7 || ^14.0.4",
         "b13/container": "^4.0",
         "georgringer/news": "^14.1",
         "phpstan/phpstan": "^2.3",
@@ -45,6 +46,7 @@
         "balatd/kern-ux": "*"
     },
     "suggest": {
+        "apache-solr-for-typo3/solr": "Required (13.1.7 / 14.0.4 or later) for the KERN search results page, facets, sorting and autocomplete (site set kern-ux/search-solr).",
         "b13/container": "Required for the KERN column layouts (2:1, 1:2, 1:1, three and four columns).",
         "ext-gd": "Required by kern-ux:demo:install, which draws the demo images rather than shipping licensed binaries.",
         "georgringer/news": "Required (14.1 or later) for the KERN-compliant news list, detail, category and pagination templates.",

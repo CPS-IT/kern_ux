@@ -50,6 +50,7 @@ aus dem mitgelieferten Demo-Seitenbaum.
 | Content Blocks | `friendsoftypo3/content-blocks` (1.x unter v13, 2.x unter v14) |
 | `ext:form` | optional, nur für die Formular-Templates |
 | `georgringer/news` | optional, ab 14.1, nur für die News-Templates |
+| `apache-solr-for-typo3/solr` | optional, ab 13.1.7 / 14.0.4, nur für die Suche; braucht einen Solr-Server |
 
 ## Installation
 
@@ -85,6 +86,7 @@ Backend-Layouts und Settings bereit. Einen Demo-Seitenbaum zum Ansehen legt
 | [Components](Documentation/Components.md) | Component-Schicht, Galerie, eigene Components schreiben |
 | [Content Blocks](Documentation/ContentBlocks.md) | Die 24 Blöcke, Seiten-Templates, Backend-Vorschauen |
 | [Formulare](Documentation/Forms.md) | `ext:form`-Theme, Fehlerbehandlung, `KernDate` |
+| [Suche mit Solr](Documentation/Search.md) | Ergebnisseite, Facetten, Sortierung, Suchvorschläge, News im Index |
 | [Barrierefreiheit](Documentation/Accessibility.md) | axe-Läufe, Prüfumfang, was von Hand bleibt |
 | [Entwicklung](Documentation/Development.md) | DDEV-Harness für beide Majors, Tests, Sprachen |
 | [Screenshots](Documentation/Screenshots.md) | Der Demo-Seitenbaum in Bildern |

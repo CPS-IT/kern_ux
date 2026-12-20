@@ -1,0 +1,26 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:section name="Sorting">
+    <f:comment>
+        Links rather than a select with a submit button: a link keeps the query and the
+        active filters in its URL, where a GET form would need every filter again as a
+        hidden field. Each option carries its own order, so there is no direction toggle.
+    </f:comment>
+    <f:variable name="label" value="{f:translate(key: 'solr.sorting.label', extensionName: 'kern_ux')}" />
+    <div class="kern-flex kern-flex-col kern-gap-xs" role="group" aria-label="{label}">
+        <k:atom.body variant="bold">{label}</k:atom.body>
+        <ul class="kern-list kern-list--horizontal" role="list">
+            <f:for each="{resultSet.sortings}" as="sorting">
+                <li>
+                    <f:if condition="{sorting.selected}">
+                        <f:then><span class="kern-body kern-body--bold" aria-current="true">{sorting.label}</span></f:then>
+                        <f:else if="{sorting.isResetOption}"><k:atom.link href="{s:uri.sorting.removeSorting()}" noVisitedState="{true}">{sorting.label}</k:atom.link></f:else>
+                        <f:else><k:atom.link href="{s:uri.sorting.setSorting(sortingName: sorting.name, sortingDirection: sorting.direction)}" noVisitedState="{true}">{sorting.label}</k:atom.link></f:else>
+                    </f:if>
+                </li>
+            </f:for>
+        </ul>
+    </div>
+</f:section>
+</html>

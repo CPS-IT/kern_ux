@@ -24,8 +24,9 @@ function controlledElements(button) {
 
 function setExpanded(button, expanded) {
     button.setAttribute('aria-expanded', String(expanded));
-    // kern-hidden only applies below the lg breakpoint, where kern-block-lg stops
-    // overriding it - so toggling it is a no-op on desktop, which is what we want.
+    // On the navigations kern-block-lg overrides kern-hidden from the lg breakpoint up,
+    // so toggling it is a no-op on desktop there; the search has no override and
+    // collapses on every width.
     controlledElements(button).forEach((element) => {
         element.classList.toggle('kern-hidden', !expanded);
     });
@@ -36,7 +37,16 @@ document.addEventListener('click', (event) => {
     if (button === null) {
         return;
     }
-    setExpanded(button, button.getAttribute('aria-expanded') !== 'true');
+    const expanded = button.getAttribute('aria-expanded') !== 'true';
+    setExpanded(button, expanded);
+
+    // The search toggle exists only to reach the field, so opening it goes straight there.
+    if (expanded) {
+        controlledElements(button)
+            .map((element) => element.querySelector('input[type="search"]'))
+            .find((field) => field !== null)
+            ?.focus();
+    }
 });
 
 /**
@@ -70,7 +80,8 @@ function openFlyoutItem() {
 }
 
 document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') {
+    // An Escape the field already used - suggest.js closing its list - is not ours.
+    if (event.key !== 'Escape' || event.defaultPrevented) {
         return;
     }
 

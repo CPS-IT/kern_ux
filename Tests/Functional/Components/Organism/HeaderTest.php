@@ -113,6 +113,20 @@ final class HeaderTest extends AbstractComponentTestCase
     }
 
     #[Test]
+    public function collapsesTheSearchBehindItsToggleOnEveryWidth(): void
+    {
+        // A search band across the whole desktop header pushed the navigation down on
+        // every page. kern-block-lg on the search would bring that band back from the lg
+        // breakpoint up, and kern-hidden-lg is what keeps only the menu toggle off desktop.
+        $rendered = $this->renderSource('<k:organism.header siteTitle="Musterstadt" searchUrl="/suche" />');
+
+        self::assertStringContainsString('<div class="kernt3-header__search kern-hidden" id="kernt3-search">', $rendered);
+        self::assertStringContainsString('<button type="button" class="kern-btn kern-btn--tertiary" id="kernt3-search-trigger"', $rendered);
+        self::assertStringContainsString('<button type="button" class="kern-btn kern-btn--tertiary kern-hidden-lg" id="kernt3-nav-trigger"', $rendered);
+        self::assertNoStrayWhitespace($rendered);
+    }
+
+    #[Test]
     public function searchFormIsLabelledWithoutAnInvalidAutocompleteToken(): void
     {
         $rendered = $this->renderSource(
@@ -124,6 +138,22 @@ final class HeaderTest extends AbstractComponentTestCase
         // "search" is not a valid autofill token and WCAG 1.3.5 does not apply to a
         // site search box. KERN's own example gets this wrong; axe catches it.
         self::assertStringNotContainsString('autocomplete=', $rendered);
+    }
+
+    #[Test]
+    public function marksTheSearchFieldForSuggestionsOnlyWhenAsked(): void
+    {
+        $plain = $this->renderSource('<k:organism.header siteTitle="Musterstadt" searchUrl="/suche" />');
+        $suggesting = $this->renderSource('<k:organism.header siteTitle="Musterstadt" searchUrl="/suche" suggest="{true}" />');
+
+        // The default is the field as it was: suggest.js only acts on the marked field.
+        self::assertStringContainsString('<input class="kern-form-input__input" id="kernt3-search-input" name="q" type="search" />', $plain);
+        self::assertStringContainsString(
+            '<input class="kern-form-input__input" id="kernt3-search-input" name="q" type="search" data-kernt3-suggest=""'
+            . ' data-kernt3-suggest-label="Search suggestions" data-kernt3-suggest-count="%d suggestions, choose with the arrow keys." />',
+            $suggesting,
+        );
+        self::assertNoStrayWhitespace($suggesting);
     }
 
     #[Test]

@@ -11,6 +11,7 @@ Haupt-README. Hier steht das Detail.
 | [Content Blocks](ContentBlocks.md) | Die 24 Blöcke, die Core-Elemente, Seiten-Templates, Backend-Vorschauen |
 | [Theming](Theming.md) | Farben, Schrift und Rundung per Site-Settings, Kontrastprüfung |
 | [Container-Layouts](Container.md) | Spaltenlayouts für `b13/container`, Registrierung, Rendering |
+| [Suche mit Solr](Search.md) | Site Set `kern-ux/search-solr`, Einrichtung, Templates |
 | [Formulare](Forms.md) | `ext:form`-Theme, Fehlerbehandlung, mitgelieferte Vorlagen, `KernDate` |
 | [Barrierefreiheit](Accessibility.md) | axe-Läufe, Prüfumfang, redaktionelle Felder, was von Hand bleibt |
 | [Entwicklung](Development.md) | DDEV-Harness für beide Majors, Tests, Sprachen |
@@ -46,6 +47,9 @@ Alles gegen KERN **2.9.0** gebaut. Zu den Lizenzen der Fremdkomponenten siehe
   mit deutschem Datumsformat, barrierefreier Pagination als KERN-Navigationsliste
   und Filterleiste für Kategorien sowie Jahre/Monate; dazu Tag-Liste, Datumsmenü,
   Suchformular und Suchergebnis. Die Meldung zeigt alle Bilder, Downloads und Links.
+- **KERN-Templates für EXT:solr** (optional, Site Set `kern-ux/search-solr`) —
+  Suchformular, Trefferzahl, hervorgehobene Fundstellen, Rechtschreibvorschlag und
+  Paginierung; das Suchfeld im Header führt auf die Ergebnisseite.
 - **Zwei Formularvorlagen** — Barriere melden und Kontakt.
 - **Component-Galerie** unter `/kern-ux-styleguide` — lebende Doku und Prüfziel für
   axe, standardmäßig aus.
