@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace CPSIT\KernUx\Tests\Functional\Configuration;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -11,12 +13,12 @@ use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
- * The kern-ux/search-solr set on a real frontend request, without a Solr server.
+ * The kern-ux/search-solr sets on a real frontend request, without a Solr server.
  *
  * CI has no Solr, and EXT:solr answers an unreachable server with its "not available"
- * template. That one request still proves what breaks silently otherwise: the set loads
- * on both TYPO3 majors - on 13 without EXT:solr's own set, which only 14 ships - and its
- * view paths outrank EXT:solr's Bootstrap templates.
+ * template. That one request still proves what breaks silently otherwise: the sets load
+ * on both TYPO3 majors - on 13 without EXT:solr's own sets, which only 14 ships - and
+ * their view paths outrank EXT:solr's Bootstrap templates.
  */
 final class SolrSearchSetTest extends FunctionalTestCase
 {
@@ -24,12 +26,32 @@ final class SolrSearchSetTest extends FunctionalTestCase
 
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
+        'georgringer/news',
         'apache-solr-for-typo3/solr',
         'cpsit/kern-ux',
     ];
 
+    /**
+     * @return array<string, array{list<string>}>
+     */
+    public static function siteSets(): array
+    {
+        return [
+            'search' => [['kern-ux/kern-ux', 'kern-ux/search-solr']],
+            'search with news' => [['georgringer/news', 'kern-ux/kern-ux', 'kern-ux/search-solr', 'kern-ux/search-solr-news']],
+        ];
+    }
+
+    /**
+     * Deprecations are ignored for ext:news 14.1, which uses extension metadata and
+     * FlexForm APIs deprecated by TYPO3 14.3.
+     *
+     * @param list<string> $sets
+     */
     #[Test]
-    public function answersAnUnreachableSolrWithTheKernNotice(): void
+    #[DataProvider('siteSets')]
+    #[IgnoreDeprecations]
+    public function answersAnUnreachableSolrWithTheKernNotice(array $sets): void
     {
         $this->getConnectionPool()->getConnectionForTable('pages')->insert('pages', [
             'uid' => 1, 'pid' => 0, 'is_siteroot' => 1, 'title' => 'Suche', 'slug' => '/',
@@ -37,15 +59,15 @@ final class SolrSearchSetTest extends FunctionalTestCase
         $this->getConnectionPool()->getConnectionForTable('tt_content')->insert('tt_content', [
             'uid' => 1, 'pid' => 1, 'CType' => 'solr_pi_results', 'colPos' => 0,
         ]);
+        $dependencies = implode("\n", array_map(static fn(string $set): string => '  - ' . $set, $sets));
         $site = Environment::getConfigPath() . '/sites/main';
         GeneralUtility::mkdir_deep($site);
         // Port 1 refuses every connection, which is what a server that is down looks like.
-        GeneralUtility::writeFile($site . '/config.yaml', <<<'YAML'
+        GeneralUtility::writeFile($site . '/config.yaml', <<<YAML
             base: 'http://localhost/'
             rootPageId: 1
             dependencies:
-              - kern-ux/kern-ux
-              - kern-ux/search-solr
+            {$dependencies}
             solr_enabled_read: true
             solr_scheme_read: http
             solr_host_read: 127.0.0.1

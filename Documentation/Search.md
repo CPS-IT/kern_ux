@@ -49,6 +49,36 @@ TYPO3-EXT-SA-2026-060. Ohne EXT:solr und ohne das Site Set ändert sich nichts.
 5. Indexieren: im Backend-Modul *Apache Solr → Index Queue* die Index-Queue initialisieren,
    dann den Scheduler-Task „Index Queue Worker“ einrichten.
 
+## Meldungen im Index
+
+Mit `georgringer/news` zusätzlich das Set `kern-ux/search-solr-news` aktivieren und die
+Detailseite in den Site-Settings des News-Sets setzen:
+
+```yaml
+# config/sites/<site>/config.yaml
+dependencies:
+  - georgringer/news
+  - kern-ux/kern-ux
+  - kern-ux/search-solr
+  - kern-ux/search-solr-news
+```
+
+```yaml
+# config/sites/<site>/settings.yaml
+news.pages.detail: 42
+```
+
+Das Set nutzt die News-Konfiguration von EXT:solr selbst, verlinkt aber auf
+`news.pages.detail` statt auf die Konstante `plugin.tx_news.settings.detailPid`, die das
+News-Set nicht mehr kennt – ohne die Änderung führte jeder News-Treffer ins Leere.
+Zusätzlich indexiert es das Datum der Meldung als `created` (für „Neueste zuerst“) und
+ihr Jahr für die Jahresfacette; die Kategorien kommen aus der Konfiguration von EXT:solr
+und füllen die Themenfacette. Danach in der Index-Queue die Konfiguration `news`
+initialisieren.
+
+Die Listenansicht der News schließt sich selbst von der Indexierung aus, wie die
+Original-Templates von news: ihre Teaser stehen als eigene Treffer im Index.
+
 ## Was das Set einstellt
 
 | Einstellung | Wert | Warum |

@@ -22,6 +22,12 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
   without which the index stays empty. The header search needs no change: point
   `kernUx.site.searchUrl` at the results page, EXT:solr reads its `q` parameter.
   `apache-solr-for-typo3/solr` stays optional; without the set nothing changes.
+- **News in the search: the site set `kern-ux/search-solr-news`.** Indexes
+  `georgringer/news` articles through EXT:solr's own news configuration, linked to the
+  detail page of news's site setting `news.pages.detail` rather than the constant
+  `plugin.tx_news.settings.detailPid` that EXT:solr's example expects and news's site set
+  no longer defines. Hits carry the type "Meldung", sort by the article's date, and feed
+  the topic and year facets with its categories and year.
 
 ### Fixed
 - **The news list stays out of the search index again.** news's own list template closes

@@ -141,6 +141,17 @@ final class SolrTemplateTest extends UnitTestCase
         );
     }
 
+    #[Test]
+    public function linksNewsHitsToTheDetailPageOfNewsOwnSetting(): void
+    {
+        $setup = (string)file_get_contents(self::EXT_ROOT . '/Configuration/Sets/SearchSolrNews/setup.typoscript');
+
+        // EXT:solr's example reads plugin.tx_news.settings.detailPid, which a site on
+        // news's site set does not define: every news hit would link nowhere.
+        self::assertMatchesRegularExpression('/^\s*url\.default\.typolink\.parameter = \{\$news\.pages\.detail\}$/m', $setup);
+        self::assertMatchesRegularExpression('/^\s*rootline = \{\$news\.pages\.detail\}$/m', $setup);
+    }
+
     private static function siteSetSetup(): string
     {
         return (string)file_get_contents(self::EXT_ROOT . '/Configuration/Sets/SearchSolr/setup.typoscript');
