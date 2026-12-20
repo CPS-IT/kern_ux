@@ -23,6 +23,12 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
   `kernUx.site.searchUrl` at the results page, EXT:solr reads its `q` parameter.
   `apache-solr-for-typo3/solr` stays optional; without the set nothing changes.
 
+### Fixed
+- **The news list stays out of the search index again.** news's own list template closes
+  the search markers around itself, and the KERN override had dropped them, so every
+  list page was a hit for its teasers, its filter and its pagination text ("Alle Jahre
+  2026 2025 Seite 1 2 Weiter"). The selected-news list kept them all along.
+
 ### Changed
 - **Pages mark their main content for search indexers.** `<!--TYPO3SEARCH_begin-->` and
   `<!--TYPO3SEARCH_end-->` enclose the content of `<main>`, so EXT:solr and

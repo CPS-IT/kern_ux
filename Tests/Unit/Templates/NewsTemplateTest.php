@@ -83,6 +83,36 @@ final class NewsTemplateTest extends UnitTestCase
         );
     }
 
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function newsLists(): array
+    {
+        return [
+            'list' => ['Resources/Private/Templates/News/News/List.html'],
+            'selected list' => ['Resources/Private/Templates/News/News/SelectedList.html'],
+        ];
+    }
+
+    /**
+     * news's own list templates close the search markers around themselves: the list
+     * repeats teasers whose articles are indexed on their own, and its filter and
+     * pagination text matched searches for "Seite" or a year on every list page.
+     */
+    #[Test]
+    #[DataProvider('newsLists')]
+    public function keepsTheListOutOfTheSearchIndex(string $relative): void
+    {
+        $markup = (string)file_get_contents(self::EXT_ROOT . '/' . $relative);
+        $end = strpos($markup, '<!--TYPO3SEARCH_end-->');
+        $begin = strrpos($markup, '<!--TYPO3SEARCH_begin-->');
+
+        self::assertNotFalse($end, 'The list does not close the search markers.');
+        self::assertNotFalse($begin, 'The list does not reopen the search markers.');
+        self::assertLessThan($begin, $end);
+        self::assertLessThan($end, (int)strpos($markup, '<f:section name="content">'));
+    }
+
     #[Test]
     public function registersItsViewPathsAboveNewsOwn(): void
     {
