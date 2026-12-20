@@ -1,0 +1,22 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:section name="Form">
+    <f:variable name="inputId" value="kernt3-search-q-{contentObjectData.uid}" />
+    <s:searchForm role="search" additionalFilters="{additionalFilters}">
+        <f:for each="{existingParameters}" key="name" as="value">
+            <f:form.hidden name="{pluginNamespace}{name}" value="{value}" />
+        </f:for>
+        <div class="kern-form-input">
+            <label class="kern-label" for="{inputId}">{f:translate(key: 'solr.label', extensionName: 'kern_ux')}</label>
+            <div class="kern-input-group">
+                <input class="kern-form-input__input" id="{inputId}" name="{pluginNamespace}[q]" type="search" value="{q}" />
+                <button class="kern-btn kern-btn--primary" type="submit">
+                    <k:atom.icon name="search" />
+                    <span class="kern-label">{f:translate(key: 'solr.submit', extensionName: 'kern_ux')}</span>
+                </button>
+            </div>
+        </div>
+    </s:searchForm>
+</f:section>
+</html>

@@ -307,6 +307,54 @@
                 <source>No news match your search.</source>
                 <target>Keine Meldungen passen zu Ihrer Suche.</target>
             </trans-unit>
+            <trans-unit id="solr.label">
+                <source>Search term</source>
+                <target>Suchbegriff</target>
+            </trans-unit>
+            <trans-unit id="solr.submit">
+                <source>Search</source>
+                <target>Suchen</target>
+            </trans-unit>
+            <trans-unit id="solr.count.none">
+                <source>No results for “%2$s”</source>
+                <target>Keine Treffer für „%2$s“</target>
+            </trans-unit>
+            <trans-unit id="solr.count.singular">
+                <source>1 result for “%2$s”</source>
+                <target>1 Treffer für „%2$s“</target>
+            </trans-unit>
+            <trans-unit id="solr.count.plural">
+                <source>%1$d results for “%2$s”</source>
+                <target>%1$d Treffer für „%2$s“</target>
+            </trans-unit>
+            <trans-unit id="solr.autoCorrected">
+                <source>No results for “%1$s”. Showing the results for “%2$s” instead.</source>
+                <target>Keine Treffer für „%1$s“. Angezeigt werden die Treffer für „%2$s“.</target>
+            </trans-unit>
+            <trans-unit id="solr.didYouMean">
+                <source>Did you mean</source>
+                <target>Meinten Sie</target>
+            </trans-unit>
+            <trans-unit id="solr.noResultsHint">
+                <source>Check the spelling or try a more general term.</source>
+                <target>Prüfen Sie die Schreibweise oder versuchen Sie einen allgemeineren Begriff.</target>
+            </trans-unit>
+            <trans-unit id="solr.type.pages">
+                <source>Page</source>
+                <target>Seite</target>
+            </trans-unit>
+            <trans-unit id="solr.type.tx_news_domain_model_news">
+                <source>News</source>
+                <target>Meldung</target>
+            </trans-unit>
+            <trans-unit id="solr.unavailable.title">
+                <source>The search is not available</source>
+                <target>Die Suche ist nicht verfügbar</target>
+            </trans-unit>
+            <trans-unit id="solr.unavailable.text">
+                <source>Please try again later.</source>
+                <target>Bitte versuchen Sie es später noch einmal.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

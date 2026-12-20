@@ -9,6 +9,17 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
 
 ## [Unreleased]
 
+### Added
+- **Search with EXT:solr: the site set `kern-ux/search-solr`.** KERN templates for
+  EXT:solr 13.1.7 / 14.0.4 or later: a search form with a visible label, the number of
+  hits as a heading, highlighted snippets (`<mark>`), a type badge per hit, a spelling
+  suggestion when nothing is found, and a pagination named "Seite 2 von 5". The set loads
+  EXT:solr's base configuration itself, because TYPO3 13 has no site set for it, and opts
+  pages into indexing (`config.index_enable = 1`), which EXT:solr leaves to the site and
+  without which the index stays empty. The header search needs no change: point
+  `kernUx.site.searchUrl` at the results page, EXT:solr reads its `q` parameter.
+  `apache-solr-for-typo3/solr` stays optional; without the set nothing changes.
+
 ### Changed
 - **Pages mark their main content for search indexers.** `<!--TYPO3SEARCH_begin-->` and
   `<!--TYPO3SEARCH_end-->` enclose the content of `<main>`, so EXT:solr and

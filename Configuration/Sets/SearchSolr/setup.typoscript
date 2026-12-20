@@ -1,0 +1,25 @@
+# EXT:solr's base configuration, which TYPO3 13 has no site set for. On TYPO3 14 its set
+# has loaded it already; the file holds plain assignments only, so a second read changes
+# nothing.
+@import 'EXT:solr/Configuration/TypoScript/Solr/setup.typoscript'
+
+# EXT:solr indexes a page only when the page opts in, which its base configuration leaves
+# to the site. Without it every page answers "indexing disabled" and the index stays empty.
+config.index_enable = 1
+
+# Index 20, with EXT:solr's own paths at 0 and 10. The partials keep EXT:solr's names and
+# sections, so a template this set does not override still finds them.
+plugin.tx_solr.view {
+    templateRootPaths.20 = EXT:kern_ux/Resources/Private/Templates/Solr/
+    partialRootPaths.20 = EXT:kern_ux/Resources/Private/Partials/Solr/
+}
+
+plugin.tx_solr.search {
+    results {
+        resultsHighlighting = 1
+        resultsHighlighting.wrap = <mark>|</mark>
+        maxPaginatorLinks = 7
+    }
+
+    spellchecking = 1
+}

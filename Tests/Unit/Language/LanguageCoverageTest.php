@@ -80,6 +80,21 @@ final class LanguageCoverageTest extends UnitTestCase
     }
 
     /**
+     * A repeated id does not fail either: the later unit silently replaces the earlier
+     * one, so a new string relabels a template nobody touched.
+     */
+    #[Test]
+    #[DataProvider('translationPairs')]
+    public function declaresEveryIdOnce(string $source, string $translation): void
+    {
+        foreach ([$source, $translation] as $file) {
+            preg_match_all('/<trans-unit id="([^"]+)"/', (string)file_get_contents($file), $matches);
+            $repeated = array_keys(array_filter(array_count_values($matches[1]), static fn(int $count): bool => $count > 1));
+            self::assertSame([], $repeated, 'Declared more than once in ' . basename($file) . ': ' . implode(', ', $repeated));
+        }
+    }
+
+    /**
      * @return array<string, array{string, string}>
      */
     public static function contentBlocks(): array

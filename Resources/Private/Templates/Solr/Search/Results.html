@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<div class="kernt3-search">
+    <f:render partial="Search/Form" section="Form" arguments="{search: search, additionalFilters: additionalFilters, pluginNamespace: pluginNamespace, resultSet: resultSet, contentObjectData: contentObjectData}" />
+    <f:if condition="{resultSet.hasSearched}">
+        <f:render partial="Result/Summary" section="Summary" arguments="{resultSet: resultSet}" />
+        <f:if condition="{resultSet.allResultCount}">
+            <ol class="kernt3-search__results" role="list">
+                <f:for each="{resultSet.searchResults}" as="document">
+                    <f:render partial="Result/Document" section="Document" arguments="{resultSet: resultSet, document: document}" />
+                </f:for>
+            </ol>
+            <f:render partial="Result/Pagination" section="Pagination" arguments="{resultSet: resultSet, pagination: pagination, currentPage: currentPage}" />
+        </f:if>
+    </f:if>
+</div>
+</html>

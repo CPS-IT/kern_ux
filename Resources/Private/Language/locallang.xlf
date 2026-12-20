@@ -231,6 +231,42 @@
             <trans-unit id="search.noResults">
                 <source>No news match your search.</source>
             </trans-unit>
+            <trans-unit id="solr.label">
+                <source>Search term</source>
+            </trans-unit>
+            <trans-unit id="solr.submit">
+                <source>Search</source>
+            </trans-unit>
+            <trans-unit id="solr.count.none">
+                <source>No results for “%2$s”</source>
+            </trans-unit>
+            <trans-unit id="solr.count.singular">
+                <source>1 result for “%2$s”</source>
+            </trans-unit>
+            <trans-unit id="solr.count.plural">
+                <source>%1$d results for “%2$s”</source>
+            </trans-unit>
+            <trans-unit id="solr.autoCorrected">
+                <source>No results for “%1$s”. Showing the results for “%2$s” instead.</source>
+            </trans-unit>
+            <trans-unit id="solr.didYouMean">
+                <source>Did you mean</source>
+            </trans-unit>
+            <trans-unit id="solr.noResultsHint">
+                <source>Check the spelling or try a more general term.</source>
+            </trans-unit>
+            <trans-unit id="solr.type.pages">
+                <source>Page</source>
+            </trans-unit>
+            <trans-unit id="solr.type.tx_news_domain_model_news">
+                <source>News</source>
+            </trans-unit>
+            <trans-unit id="solr.unavailable.title">
+                <source>The search is not available</source>
+            </trans-unit>
+            <trans-unit id="solr.unavailable.text">
+                <source>Please try again later.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

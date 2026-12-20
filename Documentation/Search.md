@@ -1,0 +1,83 @@
+# Suche mit Solr
+
+KERN-Templates für [EXT:solr](https://extensions.typo3.org/extension/solr) (Apache Solr for
+TYPO3), ab 13.1.7 auf TYPO3 13 und ab 14.0.4 auf TYPO3 14 – den Versionen mit dem Fix für
+TYPO3-EXT-SA-2026-060. Ohne EXT:solr und ohne das Site Set ändert sich nichts.
+
+## Einrichten
+
+1. EXT:solr installieren:
+
+   ```bash
+   composer require apache-solr-for-typo3/solr
+   ```
+
+   EXT:solr braucht einen Solr-Server mit seinen Configsets: Solr 9 für EXT:solr 13,
+   Solr 10 für EXT:solr 14. Die Docker-Images `typo3solr/ext-solr:<Version>` bringen beides
+   mit, samt einem Core je Sprache (`core_de`, `core_en`, …).
+
+2. In der Site-Konfiguration die Verbindung eintragen und das Set aktivieren:
+
+   ```yaml
+   dependencies:
+     - kern-ux/kern-ux
+     - kern-ux/search-solr
+   solr_enabled_read: true
+   solr_scheme_read: http
+   solr_host_read: solr
+   solr_port_read: 8983
+   solr_path_read: /
+   languages:
+     -
+       languageId: 0
+       solr_core_read: core_de
+       # …
+   ```
+
+   Auf TYPO3 14 lädt das Set das Set `apache-solr-for-typo3/solr` mit; auf TYPO3 13 gibt
+   es das nicht, dort lädt `kern-ux/search-solr` die Grundkonfiguration von EXT:solr selbst.
+   Ein zusätzlich eingebundenes statisches Template von EXT:solr schadet nicht.
+
+3. Eine Ergebnisseite anlegen, darauf das Plugin „Search: Form, Result, Additional
+   Components“ (`solr_pi_results`). Die Seite selbst mit „Nicht durchsuchen“ (`no_search`)
+   aus dem Index nehmen – sonst ist sie ein Treffer für jede Suche.
+
+4. `kernUx.site.searchUrl` auf die Ergebnisseite setzen. Das Suchfeld im Header schickt
+   den Begriff als `q`; EXT:solr liest ihn, solange `plugin.tx_solr.search.ignoreGlobalQParameter`
+   nicht gesetzt ist.
+
+5. Indexieren: im Backend-Modul *Apache Solr → Index Queue* die Index-Queue initialisieren,
+   dann den Scheduler-Task „Index Queue Worker“ einrichten.
+
+## Was das Set einstellt
+
+| Einstellung | Wert | Warum |
+|---|---|---|
+| `config.index_enable` | `1` | EXT:solr indexiert eine Seite nur, wenn sie das erlaubt. Ohne den Schalter meldet jede Seite „indexing disabled“, nichts wird protokolliert, der Index bleibt leer. |
+| `plugin.tx_solr.search.results.resultsHighlighting` | an, `<mark>` | Fundstellen im Ausschnitt hervorheben. |
+| `plugin.tx_solr.search.spellchecking` | an | Rechtschreibvorschlag, angezeigt nur ohne Treffer. |
+| `plugin.tx_solr.search.results.maxPaginatorLinks` | `7` | Höchstens sieben Seitenzahlen, dazwischen „…“. |
+| View-Pfade | Index 20 | Vor den Bootstrap-Templates von EXT:solr (Index 0 und 10). |
+
+Die Seitentemplates markieren den Inhalt von `<main>` mit `TYPO3SEARCH_begin`/`_end`, damit
+Header, Navigation und Footer nicht in den Index geraten. Wer das Layout `Default`
+überschreibt, übernimmt die Marker.
+
+## Templates
+
+Die Partials tragen die Namen und Sections von EXT:solr (`Search/Form` → `Form`,
+`Result/Document` → `Document`, `Result/Pagination` → `Pagination`), damit auch die
+Templates von EXT:solr, die das Set nicht überschreibt, sie finden.
+
+| Datei | Inhalt |
+|---|---|
+| `Templates/Solr/Search/Results.html` | Formular, Zusammenfassung, Trefferliste, Paginierung |
+| `Templates/Solr/Search/Form.html` | Plugin „Nur Formular“ |
+| `Templates/Solr/Search/SolrNotAvailable.html` | Hinweis, wenn Solr nicht erreichbar ist (HTTP 503) |
+| `Partials/Solr/Result/Summary.html` | Trefferzahl als Überschrift, Korrektur, Vorschlag, Hinweis ohne Treffer |
+| `Partials/Solr/Result/Document.html` | ein Treffer: Typ, Titel, Ausschnitt |
+| `Partials/Solr/Result/Pagination.html` | Paginierung (`kernt3-pagination`) |
+
+Der Typ eines Treffers kommt aus dem Solr-Feld `type`, also dem Tabellennamen, und wird
+über `solr.type.<tabelle>` übersetzt. Für Tabellen ohne Übersetzung zeigt der Treffer
+keinen Typ.

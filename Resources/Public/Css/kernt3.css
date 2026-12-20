@@ -898,11 +898,13 @@ body {
 
 /* KERN has no pagination component. Use its link focus and interaction
  * tokens for wrapping, touch-sized controls and a non-interactive current page. */
-.kernt3-news-pagination {
+.kernt3-news-pagination,
+.kernt3-pagination {
     margin-block: var(--kern-metric-space-large);
 }
 
-.kernt3-news-pagination__list {
+.kernt3-news-pagination__list,
+.kernt3-pagination__list {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;
@@ -912,7 +914,8 @@ body {
     list-style: none;
 }
 
-.kernt3-news-pagination .kernt3-news-pagination__control {
+.kernt3-news-pagination .kernt3-news-pagination__control,
+.kernt3-pagination .kernt3-pagination__control {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -924,33 +927,66 @@ body {
     font: 600 var(--kern-typography-font-size-small-static)/1.5 var(--kern-typography-font-family-default), sans-serif;
 }
 
-.kernt3-news-pagination__control .kern-icon {
+.kernt3-news-pagination__control .kern-icon,
+.kernt3-pagination__control .kern-icon {
     align-self: center;
     margin-block-start: 0;
 }
 
 /* Match KERN's icon-link hover specificity without dropping its focus outline. */
-.kernt3-news-pagination a.kern-link.kernt3-news-pagination__control {
+.kernt3-news-pagination a.kern-link.kernt3-news-pagination__control,
+.kernt3-pagination a.kern-link.kernt3-pagination__control {
     text-decoration: none;
 }
 
-.kernt3-news-pagination a.kernt3-news-pagination__control:hover {
+.kernt3-news-pagination a.kernt3-news-pagination__control:hover,
+.kernt3-pagination a.kernt3-pagination__control:hover {
     border-color: currentColor;
     background: var(--kern-color-action-state-indicator-tint-hover-opacity);
 }
 
-.kernt3-news-pagination .kernt3-news-pagination__control[aria-current="page"] {
+.kernt3-news-pagination .kernt3-news-pagination__control[aria-current="page"],
+.kernt3-pagination .kernt3-pagination__control[aria-current="page"] {
     border-color: transparent;
     color: var(--kern-color-action-on-default-contextual);
     background: var(--kern-color-action-default-contextual);
 }
 
 @media (forced-colors: active) {
-    .kernt3-news-pagination .kernt3-news-pagination__control[aria-current="page"] {
+    .kernt3-news-pagination .kernt3-news-pagination__control[aria-current="page"],
+    .kernt3-pagination .kernt3-pagination__control[aria-current="page"] {
         forced-color-adjust: none;
         color: HighlightText;
         background: Highlight;
     }
+}
+
+/* As tall as the controls, so the row keeps its height where pages are left out. */
+.kernt3-pagination__gap {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--kern-metric-dimension-x-large);
+}
+
+/* KERN has no search result list. Hits are separated like list rows. */
+.kernt3-search {
+    display: grid;
+    gap: var(--kern-metric-space-large);
+}
+
+.kernt3-search__results {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kernt3-search-result {
+    display: grid;
+    justify-items: start;
+    gap: var(--kern-metric-space-x-small);
+    padding-block: var(--kern-metric-space-default);
+    border-block-end: var(--kern-metric-border-width-light) solid var(--kern-color-layout-border);
 }
 
 /* News card captions need room before the card copy. The regular list has
