@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Unit\Language;
+namespace CPSIT\KernUx\Tests\Unit\Language;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;

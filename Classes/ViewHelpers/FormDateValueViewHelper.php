@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\ViewHelpers;
+namespace CPSIT\KernUx\ViewHelpers;
 
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 

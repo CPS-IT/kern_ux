@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Command;
+namespace CPSIT\KernUx\Tests\Functional\Command;
 
-use BalatD\KernUx\Command\RenderComponentCommand;
-use BalatD\KernUx\Rendering\FluidSourceRenderer;
+use CPSIT\KernUx\Command\RenderComponentCommand;
+use CPSIT\KernUx\Rendering\FluidSourceRenderer;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Console\Tester\CommandTester;
 
@@ -24,7 +24,7 @@ final class RenderComponentCommandTest extends AbstractCommandTestCase
 
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     private function tester(): CommandTester

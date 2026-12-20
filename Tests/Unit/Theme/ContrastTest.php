@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Unit\Theme;
+namespace CPSIT\KernUx\Tests\Unit\Theme;
 
-use BalatD\KernUx\Theme\Contrast;
+use CPSIT\KernUx\Theme\Contrast;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;

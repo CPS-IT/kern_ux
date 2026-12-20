@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Styleguide;
+namespace CPSIT\KernUx\Styleguide;
 
-use BalatD\KernUx\Rendering\FluidSourceRenderer;
+use CPSIT\KernUx\Rendering\FluidSourceRenderer;
 use Symfony\Component\Yaml\Yaml;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 

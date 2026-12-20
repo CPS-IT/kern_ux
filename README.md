@@ -5,8 +5,8 @@
 <h1 align="center">KERN UX-Standard für TYPO3</h1>
 
 <p align="center">
-  <a href="https://packagist.org/packages/balatd/kern-ux"><img src="https://img.shields.io/packagist/v/balatd/kern-ux?include_prereleases&label=Packagist&color=f28d1a" alt="Version auf Packagist"></a>
-  <a href="https://github.com/balatD/kern_ux/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/balatD/kern_ux/ci.yml?branch=main&label=CI" alt="CI-Status"></a>
+  <a href="https://packagist.org/packages/cpsit/kern-ux"><img src="https://img.shields.io/packagist/v/cpsit/kern-ux?include_prereleases&label=Packagist&color=f28d1a" alt="Version auf Packagist"></a>
+  <a href="https://github.com/CPS-IT/kern_ux/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/CPS-IT/kern_ux/ci.yml?branch=main&label=CI" alt="CI-Status"></a>
   <img src="https://img.shields.io/badge/TYPO3-13.4%20%7C%2014.3-ff8700?logo=typo3&logoColor=white" alt="TYPO3 13.4 und 14.3">
   <img src="https://img.shields.io/badge/PHP-8.2%20%E2%80%93%208.5-777bb4?logo=php&logoColor=white" alt="PHP 8.2 bis 8.5">
   <img src="https://img.shields.io/badge/KERN%20UX-2.9.0-1a3a6b" alt="Gebaut gegen KERN UX 2.9.0">
@@ -53,13 +53,13 @@ aus dem mitgelieferten Demo-Seitenbaum.
 
 ## Installation
 
-Das Paket liegt auf [Packagist](https://packagist.org/packages/balatd/kern-ux).
+Das Paket liegt auf [Packagist](https://packagist.org/packages/cpsit/kern-ux).
 Veröffentlicht ist bisher nur eine Vorabversion, deshalb braucht Composer die
 Stabilitätsangabe `@beta` — ein Projekt mit dem üblichen `minimum-stability: stable`
 findet das Paket sonst nicht:
 
 ```bash
-composer require balatd/kern-ux:^1.0@beta
+composer require cpsit/kern-ux:^1.0@beta
 vendor/bin/typo3 extension:setup
 vendor/bin/typo3 kern-ux:assets:install
 ```

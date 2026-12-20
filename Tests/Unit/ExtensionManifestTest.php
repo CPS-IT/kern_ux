@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Unit;
+namespace CPSIT\KernUx\Tests\Unit;
 
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;

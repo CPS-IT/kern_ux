@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Form;
+namespace CPSIT\KernUx\Tests\Functional\Form;
 
-use BalatD\KernUx\Rendering\FluidSourceRenderer;
+use CPSIT\KernUx\Rendering\FluidSourceRenderer;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
@@ -35,7 +35,7 @@ final class RichTextLabelTest extends FunctionalTestCase
 
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     #[Test]

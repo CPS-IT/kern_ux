@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Form\FormElements;
+namespace CPSIT\KernUx\Form\FormElements;
 
 use TYPO3\CMS\Form\Domain\Model\FormElements\AbstractFormElement;
 

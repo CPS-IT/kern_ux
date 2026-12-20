@@ -18,6 +18,6 @@ declare(strict_types=1);
  * ext_localconf.php mirrors both for TYPO3 13, where this file is not read.
  */
 return [
-    'k' => ['BalatD\\KernUx\\Components\\ComponentCollection'],
-    'kux' => ['BalatD\\KernUx\\ViewHelpers'],
+    'k' => ['CPSIT\\KernUx\\Components\\ComponentCollection'],
+    'kux' => ['CPSIT\\KernUx\\ViewHelpers'],
 ];

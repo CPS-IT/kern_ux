@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\ViewHelpers;
+namespace CPSIT\KernUx\ViewHelpers;
 
-use BalatD\KernUx\Theme\ThemeStylesheetBuilder;
-use BalatD\KernUx\Theme\ThemeStylesheetWriter;
+use CPSIT\KernUx\Theme\ThemeStylesheetBuilder;
+use CPSIT\KernUx\Theme\ThemeStylesheetWriter;
 use TYPO3\CMS\Core\Log\LogManager;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;

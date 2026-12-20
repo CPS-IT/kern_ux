@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Asset;
+namespace CPSIT\KernUx\Tests\Functional\Asset;
 
-use BalatD\KernUx\Asset\KernAssetInstaller;
+use CPSIT\KernUx\Asset\KernAssetInstaller;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\ResponseInterface;
@@ -29,7 +29,7 @@ final class KernAssetInstallerTest extends FunctionalTestCase
 
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     /**

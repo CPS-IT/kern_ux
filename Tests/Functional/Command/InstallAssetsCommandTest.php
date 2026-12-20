@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Command;
+namespace CPSIT\KernUx\Tests\Functional\Command;
 
-use BalatD\KernUx\Asset\KernAssetInstaller;
-use BalatD\KernUx\Command\InstallAssetsCommand;
+use CPSIT\KernUx\Asset\KernAssetInstaller;
+use CPSIT\KernUx\Command\InstallAssetsCommand;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\ResponseInterface;
 use Symfony\Component\Console\Tester\CommandTester;
@@ -31,7 +31,7 @@ final class InstallAssetsCommandTest extends AbstractCommandTestCase
 
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     private string $assetTarget;

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Command;
+namespace CPSIT\KernUx\Tests\Functional\Command;
 
-use BalatD\KernUx\Command\DumpStyleguideCommand;
-use BalatD\KernUx\Styleguide\StyleguideRenderer;
+use CPSIT\KernUx\Command\DumpStyleguideCommand;
+use CPSIT\KernUx\Styleguide\StyleguideRenderer;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Console\Tester\CommandTester;
 use TYPO3\CMS\Core\Core\Environment;
@@ -34,7 +34,7 @@ final class DumpStyleguideCommandTest extends AbstractCommandTestCase
 
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     private function tester(): CommandTester

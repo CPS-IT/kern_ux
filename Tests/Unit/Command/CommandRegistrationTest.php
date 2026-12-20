@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Unit\Command;
+namespace CPSIT\KernUx\Tests\Unit\Command;
 
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Yaml\Yaml;
@@ -59,7 +59,7 @@ final class CommandRegistrationTest extends UnitTestCase
 
         $services = self::services();
         foreach ($onDisk as $file) {
-            $class = 'BalatD\\KernUx\\Command\\' . basename($file, '.php');
+            $class = 'CPSIT\\KernUx\\Command\\' . basename($file, '.php');
             self::assertArrayHasKey(
                 $class,
                 $services,

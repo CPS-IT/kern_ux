@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Demo;
+namespace CPSIT\KernUx\Tests\Functional\Demo;
 
-use BalatD\KernUx\Demo\DemoContentInstaller;
+use CPSIT\KernUx\Demo\DemoContentInstaller;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\Attributes\Test;
@@ -32,7 +32,7 @@ final class DemoNewsContentTest extends FunctionalTestCase
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
         'georgringer/news',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     #[Test]

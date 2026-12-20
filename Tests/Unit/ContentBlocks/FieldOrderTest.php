@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Unit\ContentBlocks;
+namespace CPSIT\KernUx\Tests\Unit\ContentBlocks;
 
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Yaml\Yaml;

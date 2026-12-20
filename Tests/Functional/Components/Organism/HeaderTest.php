@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Components\Organism;
+namespace CPSIT\KernUx\Tests\Functional\Components\Organism;
 
-use BalatD\KernUx\Tests\Functional\Components\AbstractComponentTestCase;
+use CPSIT\KernUx\Tests\Functional\Components\AbstractComponentTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 /**

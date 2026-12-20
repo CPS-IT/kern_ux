@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Unit\ViewHelpers;
+namespace CPSIT\KernUx\Tests\Unit\ViewHelpers;
 
-use BalatD\KernUx\ViewHelpers\UniqueIdViewHelper;
+use CPSIT\KernUx\ViewHelpers\UniqueIdViewHelper;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;

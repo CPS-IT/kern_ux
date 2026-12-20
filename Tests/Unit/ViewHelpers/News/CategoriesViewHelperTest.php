@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Unit\ViewHelpers\News;
+namespace CPSIT\KernUx\Tests\Unit\ViewHelpers\News;
 
-use BalatD\KernUx\ViewHelpers\News\CategoriesViewHelper;
+use CPSIT\KernUx\ViewHelpers\News\CategoriesViewHelper;
 use GeorgRinger\News\Domain\Model\Category;
 use GeorgRinger\News\Domain\Repository\CategoryRepository;
 use PHPUnit\Framework\Attributes\Test;

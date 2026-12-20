@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Middleware;
+namespace CPSIT\KernUx\Middleware;
 
-use BalatD\KernUx\Styleguide\StyleguideRenderer;
+use CPSIT\KernUx\Styleguide\StyleguideRenderer;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;

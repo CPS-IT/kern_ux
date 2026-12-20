@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Unit\Components;
+namespace CPSIT\KernUx\Tests\Unit\Components;
 
-use BalatD\KernUx\Components\ComponentCollection;
+use CPSIT\KernUx\Components\ComponentCollection;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;

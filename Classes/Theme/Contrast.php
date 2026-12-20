@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Theme;
+namespace CPSIT\KernUx\Theme;
 
 /**
  * WCAG 2.x contrast ratio for literal sRGB colours.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Form\Validation;
+namespace CPSIT\KernUx\Form\Validation;
 
 use TYPO3\CMS\Extbase\Validation\Validator\AbstractValidator;
 

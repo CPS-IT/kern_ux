@@ -9,9 +9,9 @@ defined('TYPO3') or die();
     // (#108524). On v13 the same registration has to go through TYPO3_CONF_VARS.
     if ((new \TYPO3\CMS\Core\Information\Typo3Version())->getMajorVersion() < 14) {
         $GLOBALS['TYPO3_CONF_VARS']['SYS']['fluid']['namespaces']['k'][]
-            = 'BalatD\\KernUx\\Components\\ComponentCollection';
+            = 'CPSIT\\KernUx\\Components\\ComponentCollection';
         $GLOBALS['TYPO3_CONF_VARS']['SYS']['fluid']['namespaces']['kux'][]
-            = 'BalatD\\KernUx\\ViewHelpers';
+            = 'CPSIT\\KernUx\\ViewHelpers';
     }
 
     // ext:form. On TYPO3 14 Configuration/Form/KernUx/config.yaml is a "form set"

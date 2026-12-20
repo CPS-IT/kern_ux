@@ -58,6 +58,14 @@ Upgrade to KERN 2.9.0.
   pinned by a test. The `size` argument already passed any value through.
 
 ### Changed
+- **The package is now `cpsit/kern-ux`, the PHP namespace `CPSIT\KernUx\`.** They were
+  `balatd/kern-ux` and `BalatD\KernUx\`; the repository moved to
+  `github.com/CPS-IT/kern_ux`. Projects change their `composer require`, every class name
+  in TypoScript or a form definition (`CacheTaggedMenuProcessor`,
+  `implementationClassName`), every template that declares `k` or `kux` by namespace URL,
+  and any middleware ordered against `cpsit/kern-ux/styleguide`. Templates that use the
+  globally registered `k:` and `kux:` prefixes keep working unchanged. `cpsit/kern-ux`
+  conflicts with `balatd/kern-ux`, so Composer refuses to install both side by side.
 - **`kernt3.css` and `rte.css` no longer give KERN tokens a fallback value.** 152
   `var(--kern-*, <literal>)` pairs became plain `var(--kern-*)`. The literals were a
   second copy of each token's value and had drifted (the default text colour carried two
@@ -275,10 +283,10 @@ see.
 First public pre-release: the component layer, the content blocks, the `ext:form` theme
 and the page templates, built against KERN UX 2.7.2.
 
-[Unreleased]: https://github.com/balatD/kern_ux/compare/1.0.0-beta.4...HEAD
-[1.0.0-beta.4]: https://github.com/balatD/kern_ux/compare/1.0.0-beta.3...1.0.0-beta.4
-[1.0.0-beta.3]: https://github.com/balatD/kern_ux/compare/1.0.0-beta.2...1.0.0-beta.3
-[1.0.0-beta.2]: https://github.com/balatD/kern_ux/compare/1.0.0-beta.1...1.0.0-beta.2
-[1.0.0-beta.1]: https://github.com/balatD/kern_ux/compare/1.0.0-alpha.2...1.0.0-beta.1
-[1.0.0-alpha.2]: https://github.com/balatD/kern_ux/compare/1.0.0-alpha...1.0.0-alpha.2
-[1.0.0-alpha]: https://github.com/balatD/kern_ux/releases/tag/1.0.0-alpha
+[Unreleased]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.4...HEAD
+[1.0.0-beta.4]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.3...1.0.0-beta.4
+[1.0.0-beta.3]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.2...1.0.0-beta.3
+[1.0.0-beta.2]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.1...1.0.0-beta.2
+[1.0.0-beta.1]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-alpha.2...1.0.0-beta.1
+[1.0.0-alpha.2]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-alpha...1.0.0-alpha.2
+[1.0.0-alpha]: https://github.com/CPS-IT/kern_ux/releases/tag/1.0.0-alpha

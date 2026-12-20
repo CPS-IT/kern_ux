@@ -34,7 +34,7 @@ $EM_CONF[$_EXTKEY] = [
     ],
     'autoload' => [
         'psr-4' => [
-            'BalatD\\KernUx\\' => 'Classes/',
+            'CPSIT\\KernUx\\' => 'Classes/',
         ],
     ],
 ];

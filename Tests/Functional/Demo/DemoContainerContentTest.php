@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Functional\Demo;
+namespace CPSIT\KernUx\Tests\Functional\Demo;
 
-use BalatD\KernUx\Demo\DemoContentInstaller;
+use CPSIT\KernUx\Demo\DemoContentInstaller;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Core\Environment;
@@ -27,7 +27,7 @@ final class DemoContainerContentTest extends FunctionalTestCase
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
         'b13/container',
-        'balatd/kern-ux',
+        'cpsit/kern-ux',
     ];
 
     #[Test]

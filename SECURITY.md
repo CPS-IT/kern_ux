@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report privately, not in a public issue: open a
-[security advisory](https://github.com/balatD/kern_ux/security/advisories/new) on the
+[security advisory](https://github.com/CPS-IT/kern_ux/security/advisories/new) on the
 repository. If that is not possible for you, write to the address on the maintainer's
 GitHub profile and say in the subject line that it is a security report.
 

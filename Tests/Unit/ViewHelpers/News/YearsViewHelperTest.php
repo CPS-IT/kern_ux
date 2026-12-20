@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BalatD\KernUx\Tests\Unit\ViewHelpers\News;
+namespace CPSIT\KernUx\Tests\Unit\ViewHelpers\News;
 
-use BalatD\KernUx\ViewHelpers\News\YearsViewHelper;
+use CPSIT\KernUx\ViewHelpers\News\YearsViewHelper;
 use GeorgRinger\News\Domain\Model\Dto\NewsDemand;
 use GeorgRinger\News\Domain\Repository\NewsRepository;
 use GeorgRinger\News\Service\NewsDemandFactory;

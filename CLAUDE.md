@@ -1,6 +1,6 @@
 # EXT:kern_ux — working conventions
 
-`balatd/kern-ux` brings the KERN UX-Standard to TYPO3 13.4 and 14.3. A layer of native
+`cpsit/kern-ux` brings the KERN UX-Standard to TYPO3 13.4 and 14.3. A layer of native
 Fluid Components is the **single source of KERN markup**; Content Blocks, the `ext:form`
 theme and the page templates all map data onto those same components, because KERN's
 accessibility guarantees hang off concrete classes and ARIA attributes rather than off
