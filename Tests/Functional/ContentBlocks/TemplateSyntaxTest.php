@@ -26,10 +26,12 @@ use TYPO3Fluid\Fluid\Core\Parser\ParsedTemplateInterface;
  */
 final class TemplateSyntaxTest extends FunctionalTestCase
 {
-    protected array $coreExtensionsToLoad = ['form'];
+    protected array $coreExtensionsToLoad = ['form', 'install', 'reports', 'scheduler', 'tstemplate'];
 
+    // EXT:solr 13 injects into its ViewHelper constructors, which only works once it is loaded.
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
+        'apache-solr-for-typo3/solr',
         'cpsit/kern-ux',
     ];
 
