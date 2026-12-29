@@ -1,0 +1,12 @@
+categories:
+  kernUx.search:
+    label: 'Search'
+    parent: kernUx
+
+settings:
+  kernUx.search.suggest:
+    label: 'Suggest search terms while typing'
+    description: 'Offers terms from the index below the header search and the search page field once two characters are typed. Without JavaScript the fields work as before.'
+    category: kernUx.search
+    type: bool
+    default: true

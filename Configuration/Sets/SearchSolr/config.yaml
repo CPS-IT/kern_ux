@@ -1,0 +1,8 @@
+name: kern-ux/search-solr
+label: 'KERN UX-Standard: Solr search'
+dependencies:
+  - kern-ux/kern-ux
+optionalDependencies:
+  # For load order only: on TYPO3 14 EXT:solr's own set loads first, so the values in
+  # setup.typoscript win. TYPO3 13 has no such set; setup.typoscript imports its files.
+  - apache-solr-for-typo3/solr

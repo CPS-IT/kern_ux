@@ -33,8 +33,10 @@ use TYPO3\CMS\Core\Type\Map;
 return Map::fromEntries([
     Scope::frontend(),
     new MutationCollection(
-        // navigation.js and dialog.js.
+        // navigation.js, dialog.js and suggest.js.
         new Mutation(MutationMode::Extend, Directive::ScriptSrcElem, SourceKeyword::self),
+        // suggest.js asks the site's own suggest endpoint.
+        new Mutation(MutationMode::Extend, Directive::ConnectSrc, SourceKeyword::self),
         // kern.min.css, kernt3.css, rte.css, the generated theme file and the font stylesheets.
         new Mutation(MutationMode::Extend, Directive::StyleSrcElem, SourceKeyword::self),
         // Fira Sans and Noto Sans, self-hosted as woff2.

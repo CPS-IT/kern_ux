@@ -48,6 +48,7 @@ final class ExtensionManifestTest extends UnitTestCase
         'friendsoftypo3/content-blocks' => 'content_blocks',
         'b13/container' => 'container',
         'georgringer/news' => 'news',
+        'apache-solr-for-typo3/solr' => 'solr',
     ];
 
     #[Test]

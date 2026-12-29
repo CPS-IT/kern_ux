@@ -1,0 +1,21 @@
+# EXT:solr's own news indexing, the same file in EXT:solr 13 and 14. Only TYPO3 14 has a
+# site set for it, and loading it here keeps both majors on one configuration.
+@import 'EXT:solr/Configuration/TypoScript/Examples/IndexQueueNews/setup.typoscript'
+
+plugin.tx_solr.index.queue.news.fields {
+    # The example reads the detail page from plugin.tx_news.settings.detailPid, a constant
+    # news's site set replaced with the setting news.pages.detail.
+    url.default.typolink.parameter = {$news.pages.detail}
+    rootline = {$news.pages.detail}
+
+    # The article's date rather than the record's creation time, for "newest first" and
+    # the year facet.
+    created = TEXT
+    created.field = datetime
+
+    year_intS = TEXT
+    year_intS {
+        field = datetime
+        date = Y
+    }
+}

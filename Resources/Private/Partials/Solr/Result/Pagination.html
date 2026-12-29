@@ -1,0 +1,48 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:section name="Pagination">
+    <f:comment>
+        The first page is linked without a page argument, as EXT:solr's own partial does,
+        so page 1 keeps a single URL. The gaps are hidden from screen readers: the
+        navigation's name already says which page of how many this is.
+    </f:comment>
+    <f:if condition="{pagination.lastPageNumber} > 1">
+        <nav class="kernt3-pagination" aria-label="{f:translate(key: 'newsPagination.overall', extensionName: 'kern_ux', arguments: {0: currentPage, 1: pagination.lastPageNumber})}">
+            <ul class="kernt3-pagination__list" role="list">
+                <f:if condition="{pagination.previousPageNumber}">
+                    <li>
+                        <a class="kern-link kern-link--small kern-link--no-visited-state kernt3-pagination__control" rel="prev" href="{f:if(condition: '{pagination.previousPageNumber} > 1', then: '{s:uri.paginate.resultPage(page: pagination.previousPageNumber)}', else: '{s:uri.paginate.resultPage()}')}">
+                            <k:atom.icon name="chevron-left" />
+                            <f:translate key="newsPagination.previous" extensionName="kern_ux" />
+                        </a>
+                    </li>
+                </f:if>
+                <f:if condition="{pagination.hasLessPages}"><li class="kernt3-pagination__gap" aria-hidden="true">…</li></f:if>
+                <f:for each="{pagination.allPageNumbers}" as="page">
+                    <f:variable name="pageLabel" value="{f:translate(key: 'newsPagination.page', extensionName: 'kern_ux', arguments: {0: page})}" />
+                    <li>
+                        <f:if condition="{page} == {currentPage}">
+                            <f:then>
+                                <span class="kernt3-pagination__control" aria-current="page"><span class="kern-sr-only">{pageLabel}</span><span aria-hidden="true">{page}</span></span>
+                            </f:then>
+                            <f:else>
+                                <a class="kern-link kern-link--small kern-link--no-visited-state kernt3-pagination__control" aria-label="{pageLabel}" href="{f:if(condition: '{page} > 1', then: '{s:uri.paginate.resultPage(page: page)}', else: '{s:uri.paginate.resultPage()}')}">{page}</a>
+                            </f:else>
+                        </f:if>
+                    </li>
+                </f:for>
+                <f:if condition="{pagination.hasMorePages}"><li class="kernt3-pagination__gap" aria-hidden="true">…</li></f:if>
+                <f:if condition="{pagination.nextPageNumber}">
+                    <li>
+                        <a class="kern-link kern-link--small kern-link--no-visited-state kernt3-pagination__control" rel="next" href="{s:uri.paginate.resultPage(page: pagination.nextPageNumber)}">
+                            <f:translate key="newsPagination.next" extensionName="kern_ux" />
+                            <k:atom.icon name="chevron-right" />
+                        </a>
+                    </li>
+                </f:if>
+            </ul>
+        </nav>
+    </f:if>
+</f:section>
+</html>

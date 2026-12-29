@@ -1,0 +1,26 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:section name="Summary">
+    <f:variable name="term" value="{resultSet.usedQuery.rawSearchTerm}" />
+    <f:if condition="{resultSet.isAutoCorrected}">
+        <f:variable name="term" value="{resultSet.correctedQueryString}" />
+        <k:atom.body>{f:translate(key: 'solr.autoCorrected', extensionName: 'kern_ux', arguments: {0: resultSet.initialQueryString, 1: resultSet.correctedQueryString})}</k:atom.body>
+    </f:if>
+    <f:variable name="countKey" value="solr.count.plural" />
+    <f:if condition="{resultSet.allResultCount} == 1"><f:variable name="countKey" value="solr.count.singular" /></f:if>
+    <f:if condition="!{resultSet.allResultCount}"><f:variable name="countKey" value="solr.count.none" /></f:if>
+    <k:atom.heading level="2" appearance="medium">{f:translate(key: countKey, extensionName: 'kern_ux', arguments: {0: resultSet.allResultCount, 1: term})}</k:atom.heading>
+    <f:comment>
+        Only without hits: with German stemming a misspelling usually finds the right pages
+        anyway, and Solr then suggests a normalised spelling ("buergerbuero") that helps
+        nobody.
+    </f:comment>
+    <f:if condition="!{resultSet.allResultCount}">
+        <f:if condition="{resultSet.hasSpellCheckingCollations}">
+            <k:atom.body>{f:translate(key: 'solr.didYouMean', extensionName: 'kern_ux')} <f:for each="{resultSet.spellCheckingCollations}" as="collation" iteration="i"><k:atom.link href="{s:uri.search.startNewSearch(queryString: collation)}">{collation}</k:atom.link>{f:if(condition: i.isLast, then: '?', else: ', ')}</f:for></k:atom.body>
+        </f:if>
+        <k:atom.body>{f:translate(key: 'solr.noResultsHint', extensionName: 'kern_ux')}</k:atom.body>
+    </f:if>
+</f:section>
+</html>

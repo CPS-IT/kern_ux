@@ -1,0 +1,5 @@
+name: kern-ux/search-solr-news
+label: 'KERN UX-Standard: news in the Solr search'
+dependencies:
+  - kern-ux/search-solr
+  - georgringer/news

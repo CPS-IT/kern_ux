@@ -1,0 +1,25 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:comment>
+    Links, as in the news filter: no JavaScript, and a selected option is marked rather
+    than linked - it is removed from the list of active filters above the results.
+</f:comment>
+<div class="kern-flex kern-flex-col kern-gap-xs">
+    <k:atom.heading level="3" appearance="small">{facet.label}</k:atom.heading>
+    <ul class="kern-list" role="list">
+        <f:for each="{facet.options}" as="option">
+            <f:variable name="optionLabel" value="{option.label}" />
+            <f:if condition="{facet.field} == 'type'">
+                <f:variable name="optionLabel" value="{f:translate(key: 'solr.type.{option.value}', extensionName: 'kern_ux', default: option.label)}" />
+            </f:if>
+            <li>
+                <f:if condition="{option.selected}">
+                    <f:then><span class="kern-body kern-body--bold" aria-current="true">{optionLabel} ({option.documentCount})</span></f:then>
+                    <f:else><k:atom.link href="{s:uri.facet.addFacetItem(facet: facet, facetItem: option)}" noVisitedState="{true}">{optionLabel} ({option.documentCount})</k:atom.link></f:else>
+                </f:if>
+            </li>
+        </f:for>
+    </ul>
+</div>
+</html>

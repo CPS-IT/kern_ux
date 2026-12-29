@@ -9,6 +9,51 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
 
 ## [Unreleased]
 
+### Added
+- **Search with EXT:solr: the site set `kern-ux/search-solr`.** KERN templates for
+  EXT:solr 13.1.7 / 14.0.4 or later: a search form with a visible label, the number of
+  hits as a heading, highlighted snippets (`<mark>`), a type badge per hit, a spelling
+  suggestion when nothing is found, and a pagination named "Seite 2 von 5". Facets for
+  type, topic and year, the four orders relevance, newest, oldest and title, and the
+  active filters with a remove link each, all as plain links like the news filter. The
+  set indexes a page's categories and the year it was created. The set loads
+  EXT:solr's base configuration itself, because TYPO3 13 has no site set for it, and opts
+  pages into indexing (`config.index_enable = 1`), which EXT:solr leaves to the site and
+  without which the index stays empty. The header search needs no change: point
+  `kernUx.site.searchUrl` at the results page, EXT:solr reads its `q` parameter.
+  `apache-solr-for-typo3/solr` stays optional; without the set nothing changes.
+- **News in the search: the site set `kern-ux/search-solr-news`.** Indexes
+  `georgringer/news` articles through EXT:solr's own news configuration, linked to the
+  detail page of news's site setting `news.pages.detail` rather than the constant
+  `plugin.tx_news.settings.detailPid` that EXT:solr's example expects and news's site set
+  no longer defines. Hits carry the type "Meldung", sort by the article's date, and feed
+  the topic and year facets with its categories and year.
+- **Search suggestions while typing.** `suggest.js` offers terms from the index below the
+  header search and the search page field once two characters are typed, as an ARIA 1.2
+  combobox: arrow keys, Enter, Escape, and a status message with the number of terms. It
+  asks EXT:solr's suggest endpoint (page type 7384, now configured by the set) without
+  loading EXT:solr's own jQuery or autoComplete scripts. New setting
+  `kernUx.search.suggest` (on by default with the set) and header argument `suggest`;
+  without JavaScript the fields stay plain search fields.
+
+### Fixed
+- **The news list stays out of the search index again.** news's own list template closes
+  the search markers around itself, and the KERN override had dropped them, so every
+  list page was a hit for its teasers, its filter and its pagination text ("Alle Jahre
+  2026 2025 Seite 1 2 Weiter"). The selected-news list kept them all along.
+
+### Changed
+- **The header search opens behind a search button on every width.** From the
+  navigation breakpoint up it was a band across the whole header that pushed the main
+  navigation down on every page. The button now sits after the service links and opens a
+  field-width search under them, and opening it moves the focus into the field, on phones
+  too. Escape in an open suggestion list closes only the list, a second Escape the search.
+- **Pages mark their main content for search indexers.** `<!--TYPO3SEARCH_begin-->` and
+  `<!--TYPO3SEARCH_end-->` enclose the content of `<main>`, so EXT:solr and
+  indexed_search index it without the header, navigation, breadcrumb and footer that
+  every page repeats. A project that overrides the `Default` page layout should add the
+  markers there too.
+
 ## [1.0.0-beta.5] - 2026-12-20
 
 The package is now `cpsit/kern-ux` and the PHP namespace `CPSIT\KernUx\`; the first entry

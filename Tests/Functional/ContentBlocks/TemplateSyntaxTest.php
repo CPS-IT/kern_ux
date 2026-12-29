@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace CPSIT\KernUx\Tests\Functional\ContentBlocks;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Fluid\Core\Rendering\RenderingContextFactory;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
@@ -26,10 +27,12 @@ use TYPO3Fluid\Fluid\Core\Parser\ParsedTemplateInterface;
  */
 final class TemplateSyntaxTest extends FunctionalTestCase
 {
-    protected array $coreExtensionsToLoad = ['form'];
+    protected array $coreExtensionsToLoad = ['form', 'install', 'reports', 'scheduler', 'tstemplate'];
 
+    // EXT:solr 13 injects into its ViewHelper constructors, which only works once it is loaded.
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',
+        'apache-solr-for-typo3/solr',
         'cpsit/kern-ux',
     ];
 
@@ -73,9 +76,43 @@ final class TemplateSyntaxTest extends FunctionalTestCase
         return $cases;
     }
 
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function solrTemplates(): array
+    {
+        return array_filter(
+            self::templates(),
+            static fn(string $name): bool => str_contains($name, '/Solr/'),
+            ARRAY_FILTER_USE_KEY,
+        );
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function templatesWithoutSolr(): array
+    {
+        return array_diff_key(self::templates(), self::solrTemplates());
+    }
+
     #[Test]
-    #[DataProvider('templates')]
+    #[DataProvider('templatesWithoutSolr')]
     public function parsesWithoutError(string $file): void
+    {
+        $this->assertParses($file);
+    }
+
+    #[Test]
+    #[DataProvider('solrTemplates')]
+    // EXT:solr 13 registers tag attributes through Fluid methods deprecated for v5.
+    #[IgnoreDeprecations]
+    public function parsesSolrTemplatesWithoutError(string $file): void
+    {
+        $this->assertParses($file);
+    }
+
+    private function assertParses(string $file): void
     {
         $factory = $this->get(RenderingContextFactory::class);
         self::assertInstanceOf(RenderingContextFactory::class, $factory);

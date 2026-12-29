@@ -33,6 +33,7 @@
     logoAlt="{headerTitle}"
     siteTitle="{headerTitle}"
     searchUrl="{site.settings.kernUx.site.searchUrl}"
+    suggest="{site.settings.kernUx.search.suggest as boolean}"
     mainNavigation="{mainNavigation}"
     helpNavigation="{helpNavigation}"
     kopfzeile="{site.settings.kernUx.dachmarke.kopfzeileEnable}"
@@ -48,7 +49,11 @@
     </div>
 </f:if>
 </f:spaceless>
-<main id="main"><f:render section="Main" /></main>
+<f:comment>
+    The search indexers (EXT:solr, indexed_search) read only what sits between these
+    markers; without them header, navigation and footer of every page are indexed.
+</f:comment>
+<main id="main"><!--TYPO3SEARCH_begin--><f:render section="Main" /><!--TYPO3SEARCH_end--></main>
 <f:spaceless>
 <f:comment>
     Both logo paths are resolved up front: f:uri.resource does not degrade gracefully on

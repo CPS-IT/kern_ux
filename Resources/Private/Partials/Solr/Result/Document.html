@@ -1,0 +1,16 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:section name="Document">
+    <f:comment>
+        The type field holds the indexed table, so the label exists only for the tables
+        this extension knows; any other record shows no badge rather than a table name.
+    </f:comment>
+    <f:variable name="typeLabel" value="{f:translate(key: 'solr.type.{document.type}', extensionName: 'kern_ux')}" />
+    <li class="kernt3-search-result">
+        <f:if condition="{typeLabel}"><k:atom.badge small="{true}">{typeLabel}</k:atom.badge></f:if>
+        <k:atom.heading level="3" appearance="title"><k:atom.link href="{s:uri.result.addSearchWordList(url: document.url, searchWords: resultSet.usedQuery.query)}">{document.title}</k:atom.link></k:atom.heading>
+        <k:atom.body>{s:document.highlightResult(resultSet: resultSet, document: document, fieldName: 'content')}</k:atom.body>
+    </li>
+</f:section>
+</html>

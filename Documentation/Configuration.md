@@ -10,12 +10,19 @@ Zeile TypoScript nötig.
 |---|---|---|
 | `kernUx.site.title` | Name der Organisation. Wird im Header gezeigt, wenn kein Logo gesetzt ist, damit der Header nie leer ist | leer |
 | `kernUx.site.logo` | `EXT:`- oder absoluter Pfad zum Logo. **Nicht** die Bildwortmarke der Digitalen Dachmarke, außer mit Freigabe | leer |
-| `kernUx.site.searchUrl` | Zielseite der Header-Suche. Leer versteckt die Suche samt Mobil-Umschalter | leer |
+| `kernUx.site.searchUrl` | Zielseite der Header-Suche. Leer versteckt die Suche samt Umschalter | leer |
 | `kernUx.site.faviconSvg` | `EXT:`- oder absoluter Pfad. Wo unterstützt die beste Wahl: eine Datei für jede Größe, dazu eine mögliche Dunkel-Variante | leer |
 | `kernUx.site.faviconIco` | Trotzdem lohnend: ein Browser, der kein Icon findet, fragt ohnehin `/favicon.ico` an — sonst steht ein 404 pro Seitenaufruf im Log | leer |
 | `kernUx.site.appleTouchIcon` | 180×180-PNG für den iOS-Homescreen | leer |
 | `kernUx.site.webmanifest` | Pfad zu einer `site.webmanifest`. Nur nötig, wenn die Seite installierbar sein soll | leer |
 
+## Suche
+
+Nur mit dem Site Set `kern-ux/search-solr`, siehe [Suche mit Solr](Search.md).
+
+| Setting | Bedeutung | Default |
+|---|---|---|
+| `kernUx.search.suggest` | Suchvorschläge unter dem Suchfeld im Header und auf der Ergebnisseite, ab zwei Zeichen. Schaltet auch den Endpunkt von EXT:solr (`plugin.tx_solr.suggest`) | an |
 ## Thema
 
 | Setting | Bedeutung | Default |
@@ -50,6 +57,8 @@ weder `maximum-scale` noch `user-scalable=no` ergänzen — beides verletzt WCAG
 ## Navigation
 
 Zwei Bänder: Marke und Servicelinks in der ersten Zeile, Hauptnavigation in der zweiten.
+Die Suche ist ein Lupen-Button hinter den Servicelinks; er klappt darunter ein Suchfeld
+auf und setzt den Fokus hinein, Escape klappt es wieder zu.
 Die Servicelinks können ein Symbol tragen — Seitenfeld `tx_kernux_nav_icon`, beschränkt
 auf die Icons, die KERN wirklich ausliefert.
 

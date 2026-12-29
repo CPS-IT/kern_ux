@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:section name="FacetsActive">
+    <f:if condition="{resultSet.facets.used -> f:count()}">
+        <f:variable name="label" value="{f:translate(key: 'solr.filters.label', extensionName: 'kern_ux')}" />
+        <div class="kern-flex kern-flex-col kern-gap-xs" role="group" aria-label="{label}">
+            <k:atom.body variant="bold">{label}</k:atom.body>
+            <ul class="kern-list kern-list--horizontal" role="list">
+                <f:for each="{resultSet.facets.used}" as="facet">
+                    <f:for each="{facet.allFacetItems.selected}" as="item">
+                        <f:variable name="itemLabel" value="{item.label}" />
+                        <f:if condition="{facet.field} == 'type'">
+                            <f:variable name="itemLabel" value="{f:translate(key: 'solr.type.{item.value}', extensionName: 'kern_ux', default: item.label)}" />
+                        </f:if>
+                        <li><k:atom.link href="{s:uri.facet.removeFacetItem(facet: facet, facetItem: item)}" icon="close" iconPosition="after" noVisitedState="{true}">{facet.label}: {itemLabel}<span class="kern-sr-only"> {f:translate(key: 'solr.filters.remove', extensionName: 'kern_ux')}</span></k:atom.link></li>
+                    </f:for>
+                </f:for>
+                <li><k:atom.link href="{s:uri.facet.removeAllFacets()}" noVisitedState="{true}">{f:translate(key: 'solr.filters.removeAll', extensionName: 'kern_ux')}</k:atom.link></li>
+            </ul>
+        </div>
+    </f:if>
+</f:section>
+</html>
