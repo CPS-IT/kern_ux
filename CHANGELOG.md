@@ -9,6 +9,11 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
 
 ## [Unreleased]
 
+## [1.0.0-beta.6] - 2026-12-29
+
+Search: KERN templates for EXT:solr with facets, sorting and suggestions, as optional site
+sets, and a header search that opens behind a button.
+
 ### Added
 - **Search with EXT:solr: the site set `kern-ux/search-solr`.** KERN templates for
   EXT:solr 13.1.7 / 14.0.4 or later: a search form with a visible label, the number of
@@ -331,7 +336,8 @@ see.
 First public pre-release: the component layer, the content blocks, the `ext:form` theme
 and the page templates, built against KERN UX 2.7.2.
 
-[Unreleased]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.5...HEAD
+[Unreleased]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.6...HEAD
+[1.0.0-beta.6]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.5...1.0.0-beta.6
 [1.0.0-beta.5]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.4...1.0.0-beta.5
 [1.0.0-beta.4]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.3...1.0.0-beta.4
 [1.0.0-beta.3]: https://github.com/CPS-IT/kern_ux/compare/1.0.0-beta.2...1.0.0-beta.3
